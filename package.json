@@ -1,0 +1,19 @@
+{
+  "name": "ai-software-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns an idea or a customer request into tested, working software. Agents do the work, people approve it, and code enforces the order.",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "postinstall": "npm --prefix demo install --no-fund --no-audit",
+    "build": "npm --prefix demo run build",
+    "start": "npm run build && node factory/serve.mjs",
+    "dev": "npm --prefix demo run dev",
+    "factory": "node factory/cli.mjs",
+    "verify": "node factory/verify.mjs",
+    "test": "node --test factory/tests/*.test.js && npm --prefix demo test"
+  }
+}
