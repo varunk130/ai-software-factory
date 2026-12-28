@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-28",
+ "model": "claude-sonnet-5-6",
+ "ruleTests": {
+  "passed": 66,
+  "total": 66
+ },
+ "tries": [
+  {
+   "try": 1,
+   "tests": 12,
+   "caught": true,
+   "by": [
+    "[P3] a director covering for their own manager counts only once and the purchase can still be finished"
+   ],
+   "otherFailures": []
+  },
+  {
+   "try": 2,
+   "tests": 12,
+   "caught": true,
+   "by": [
+    "[P1] A manager who hands approvals to their director does not leave a large order stuck at the second step"
+   ],
+   "otherFailures": [
+    "[P2] A buyer covering for their own manager cannot approve their own order, and someone else still can",
+    "[P3] A director handing approvals to a manager does not let that manager count twice or strand the order",
+    "[P4] A manager covering for a director cannot sign off more than their own limit, and the order can still be finished",
+    "[P2] A manager covering for the director still cannot approve the manager's own order",
+    "[P1] Two managers covering each other over the same weeks still leave every order with someone who can decide it"
+   ]
+  },
+  {
+   "try": 3,
+   "tests": 12,
+   "caught": true,
+   "by": [
+    "[P3] When Maria hands over to her own director, Dana does not count twice and the large order can still be finished.",
+    "[P3] When Lee hands over to Maria, who approves the next step anyway, the order does not get stuck."
+   ],
+   "otherFailures": []
+  },
+  {
+   "try": 4,
+   "tests": 13,
+   "caught": true,
+   "by": [
+    "[P1] when Mo hands over to Mo's own boss Dana, a large order does not get stuck after the first approval"
+   ],
+   "otherFailures": []
+  },
+  {
+   "try": 5,
+   "tests": 11,
+   "caught": true,
+   "by": [
+    "[P3] When Dana stands in for Ann on a large purchase, it still gets finished without one person counting twice",
+    "[P3] When Dana has already approved for Ann and then goes on to her own step, the purchase is not left stuck"
+   ],
+   "otherFailures": [
+    "[Customer] When the stand-in also goes on leave and hands over, Ann's purchases are still handled"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-28",
+ "calls": [
+  {
+   "try": 1,
+   "usd": 0.084592,
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "try": 2,
+   "usd": 0.06808840000000001,
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "try": 3,
+   "usd": 0.086632,
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "try": 4,
+   "usd": 0.07686200000000001,
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "try": 5,
+   "usd": 0.074732,
+   "model": "claude-sonnet-5-6"
+  }
+ ]
+}

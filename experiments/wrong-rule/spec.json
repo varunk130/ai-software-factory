@@ -1,0 +1,181 @@
+{
+ "title": "Approval delegation for dated absences",
+ "problem": "When a manager is on leave, requests waiting for them stall (Northwind had three pallet orders stuck nine days). Managers need to hand their approvals to a colleague for a set date range, and auditors must be able to see who actually approved each request and on whose authority.",
+ "rules": [
+  {
+   "id": "R1",
+   "rule": "A delegation is {id, delegatorId, delegateId, from, to} with ISO dates, and it is active on date d when from <= d <= to (both ends inclusive)."
+  },
+  {
+   "id": "R2",
+   "rule": "createDelegation throws bad_dates if to is earlier than from."
+  },
+  {
+   "id": "R3",
+   "rule": "createDelegation throws unknown_person if delegatorId or delegateId is not in state.people."
+  },
+  {
+   "id": "R4",
+   "rule": "createDelegation throws self_delegation if delegatorId equals delegateId."
+  },
+  {
+   "id": "R5",
+   "rule": "createDelegation throws duplicate if a delegation with the same id already exists."
+  },
+  {
+   "id": "R6",
+   "rule": "createDelegation throws delegation_overlap if the delegator already has a delegation whose date range overlaps the new one, so a delegator has at most one active delegation on any date."
+  },
+  {
+   "id": "R7",
+   "rule": "createDelegation throws delegate_limit_too_low if the delegate's limit is lower than the delegator's limit."
+  },
+  {
+   "id": "R8",
+   "rule": "createDelegation throws delegation_start_in_past if from is earlier than the date argument passed to it."
+  },
+  {
+   "id": "R9",
+   "rule": "On date d, decide accepts an actor who is not the current approver if an active delegation (on d) has delegatorId equal to the current approver and delegateId equal to the actor."
+  },
+  {
+   "id": "R10",
+   "rule": "Delegation is not transitive: if the delegate has also delegated, the delegate's delegate cannot act on the original delegator's step."
+  },
+  {
+   "id": "R11",
+   "rule": "A delegated approval is stored as {approverId: delegatorId, actedBy: actorId, delegationId, date}, so approverId stays the chain position and actedBy is the real person."
+  },
+  {
+   "id": "R12",
+   "rule": "A direct approval is stored with actedBy equal to approverId and delegationId null."
+  },
+  {
+   "id": "R13",
+   "rule": "The log entry for a delegated decision includes actorId (the real person), onBehalfOf (the delegator) and delegationId; for a direct decision onBehalfOf and delegationId are null."
+  },
+  {
+   "id": "R14",
+   "rule": "The delegator can still decide their own steps during a delegation."
+  },
+  {
+   "id": "R15",
+   "rule": "If the delegate is also later in the same request's chain, deciding the earlier step does not let them decide the later step on the same request: decide throws self_approval when actedBy equals any prior approval's actedBy on that request."
+  },
+  {
+   "id": "R16",
+   "rule": "decide throws self_approval if the actor is the request's requester, including via delegation."
+  },
+  {
+   "id": "R17",
+   "rule": "A delegated step that is not decided in the same call still stays with the original chain position; the chain array is never rewritten by delegation."
+  },
+  {
+   "id": "R18",
+   "rule": "waitingFor(state, personId, date) returns requests whose current approver is personId plus requests whose current approver has an active delegation on date to personId, excluding requests that personId requested or has already acted on."
+  },
+  {
+   "id": "R19",
+   "rule": "revokeDelegation ends a delegation by setting its to to the date argument minus one day, or removes it from effect immediately if from equals date; it throws unknown_delegation if the id does not exist and delegation_not_active if it has already ended."
+  },
+  {
+   "id": "R20",
+   "rule": "Revoking or expiring a delegation never changes approvals already recorded."
+  },
+  {
+   "id": "R21",
+   "rule": "Creating and revoking a delegation each append a log entry of type delegation_created or delegation_revoked with actorId, delegationId, delegatorId, delegateId, from and to."
+  },
+  {
+   "id": "R22",
+   "rule": "Only the delegator may create or revoke their own delegation: createDelegation and revokeDelegation throw not_delegator if actorId differs from the delegation's delegatorId."
+  },
+  {
+   "id": "R23",
+   "rule": "All new functions return a new state and do not mutate the input."
+  }
+ ],
+ "interface": [
+  {
+   "signature": "createDelegation(state, { id, actorId, delegatorId, delegateId, from, to, date })",
+   "behaviour": "Validates per R2-R8 and R22, returns state with the delegation appended to state.delegations and a delegation_created log entry dated date."
+  },
+  {
+   "signature": "revokeDelegation(state, { id, actorId, date })",
+   "behaviour": "Ends the delegation per R19 and R22 and appends a delegation_revoked log entry."
+  },
+  {
+   "signature": "activeDelegations(state, date)",
+   "behaviour": "Returns delegations active on date."
+  },
+  {
+   "signature": "canActFor(state, actorId, approverId, date)",
+   "behaviour": "Returns the active delegation by which actorId may act for approverId on date, or null. Used by decide."
+  },
+  {
+   "signature": "decide(state, { requestId, actorId, decision, date })",
+   "behaviour": "Existing function, extended per R9-R16. Not-your-turn is now thrown only when the actor is neither the current approver nor an active delegate of them."
+  },
+  {
+   "signature": "waitingFor(state, personId, date)",
+   "behaviour": "Existing function, extended per R18; the date argument is now used."
+  },
+  {
+   "signature": "Error codes added",
+   "behaviour": "bad_dates, delegation_overlap, self_delegation, delegate_limit_too_low, delegation_start_in_past, unknown_delegation, delegation_not_active, not_delegator, self_approval. Existing unknown_person and duplicate are reused."
+  }
+ ],
+ "stateChanges": "state gains delegations: [{ id, delegatorId, delegateId, from, to }], initialised to [] by createState. Each entry in request.approvals changes from {approverId, date} to {approverId, actedBy, delegationId, date}. Existing approvals without the new fields are read as actedBy = approverId and delegationId = null. Log entries for approved and rejected gain onBehalfOf and delegationId. New log types: delegation_created and delegation_revoked. request.chain is unchanged.",
+ "outOfScope": [
+  "Notifications or reminders to delegates or managers",
+  "Automatic escalation of requests that stall without a delegation",
+  "Admin or HR creating delegations on behalf of a manager",
+  "Delegating only some requests (by amount, supplier or requester)",
+  "Chained or transitive delegation",
+  "Editing a delegation's dates (revoke and create a new one instead)",
+  "Reporting or export screens for auditors beyond the stored approvals and log",
+  "Calendar or leave-system integration"
+ ],
+ "decisions": [
+  {
+   "question": "May an admin or the manager's own manager create a delegation when the manager is unreachable?",
+   "recommended": "No. Only the delegator creates or revokes (R22). It is the simplest audit story, and the cost is that an unreachable manager cannot delegate.",
+   "why": "It decides who carries responsibility for the delegation. Allowing others needs a second actor type and a clearer audit trail."
+  },
+  {
+   "question": "Must the delegate's limit be at least the delegator's limit?",
+   "recommended": "Yes (R7). The delegate's approval is then never for more than they could approve themselves.",
+   "why": "This is a financial-control policy. A looser rule lets a junior person approve large amounts, and a stricter one blocks many useful delegations."
+  },
+  {
+   "question": "Can a delegate approve a request they are also the requester of, or that they already approved earlier in the chain?",
+   "recommended": "No (R15, R16). The same real person never supplies two approvals on one request.",
+   "why": "This is segregation of duties and is the main thing auditors check. Northwind's own policy may differ."
+  },
+  {
+   "question": "Should delegations be allowed to start in the past (backdated)?",
+   "recommended": "No (R8). Stuck requests are handled by creating a delegation that starts today.",
+   "why": "Backdating weakens the audit trail. Whether leave can be recorded after the fact is a business choice."
+  },
+  {
+   "question": "Is delegation all-or-nothing, or can it be limited to an amount or category?",
+   "recommended": "All-or-nothing for the first release, bounded only by the delegate's limit.",
+   "why": "Partial delegation multiplies the rules and the testing. The Northwind request does not ask for it."
+  },
+  {
+   "question": "Should delegation chains be allowed (the delegate also on leave and delegating onward)?",
+   "recommended": "No (R10). The delegator must pick someone who is available.",
+   "why": "Chains make it harder to tell who really approved. Banning them can leave a request stuck if the delegate is also away."
+  },
+  {
+   "question": "What happens to requests already waiting when a delegation starts or is revoked?",
+   "recommended": "They are covered from the start date. After revocation or expiry the delegate can no longer act, and approvals already recorded stay as they are (R20).",
+   "why": "Auditors need past approvals to stay valid, and the manager needs to know when control returns."
+  },
+  {
+   "question": "Is the end date inclusive?",
+   "recommended": "Yes, both from and to are inclusive (R1).",
+   "why": "It matches how people describe leave. The wrong choice shifts coverage by a day."
+  }
+ ]
+}
