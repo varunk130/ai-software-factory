@@ -1,0 +1,1 @@
+{ "name": "Purchase approvals", "version": "1.0.0", "rules": "src/approvals.js", "editable": ["src/approvals.js", "src/screen.js", "src/sample.js", "styles.css", "tests/"] }
