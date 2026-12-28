@@ -1,0 +1,1 @@
+{ "name": "Blank page", "version": "0.0.0", "rules": "src/rules.js", "editable": ["src/rules.js", "src/screen.js", "src/sample.js", "styles.css", "tests/"] }

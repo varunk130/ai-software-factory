@@ -1,0 +1,337 @@
+[
+ {
+  "whyItWasRunAgain": "The claim check used to block honest statements about what the product does not do",
+  "events": [
+   {
+    "t": 229531,
+    "type": "agent-start",
+    "station": "tell",
+    "agent": "Launch writer"
+   },
+   {
+    "t": 250860,
+    "type": "agent-done",
+    "station": "tell",
+    "agent": "Launch writer",
+    "model": "claude-sonnet-5-6",
+    "usd": 0.04373,
+    "seconds": 21,
+    "turns": 2
+   },
+   {
+    "t": 250861,
+    "type": "launch",
+    "station": "tell",
+    "launch": {
+     "message": {
+      "subject": "Cover for managers on leave",
+      "body": "Dana,\n\nYou told us: \"When a manager goes on leave our purchases just sit there.\" You can now name a colleague to cover a manager for set dates. The manager or their direct manager can set this up. It applies to waiting and new purchases. History shows who really decided, and for whom.\n\nOne limit: the colleague does not borrow the manager's approval limit. If they can't stand in, for example because a final approval exceeds their own limit, the first eligible person up the manager line can. If nobody qualifies, the purchase waits.\n\nPlease tell us who is next going on leave and who would cover, so we can check the fit with you."
+     },
+     "sales": {
+      "headline": "Managers on leave can have a colleague cover their purchase approvals",
+      "points": [
+       "Set cover for chosen first and last days. The manager or their direct manager can do it, including after an unexpected absence has started, from today onward.",
+       "Stand-ins follow checks: they can't be away, be the requester, have already approved that purchase or be a later approver on it. On the last step their own limit must cover the amount.",
+       "The record shows who actually decided and for whom, and who set or ended each cover."
+      ],
+      "question": "Does this mean purchases will never get stuck when someone is away?",
+      "answer": "No. Without a cover set, the system does not treat the person as away, and the purchase waits for them. It also waits with them if nobody eligible can stand in. Nothing is ever approved, rejected or expired automatically."
+     },
+     "claims": [
+      {
+       "claim": "A colleague can be named to cover a manager for set dates: a first and last day, both inclusive, starting today or later.",
+       "rules": [
+        "R1"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Only the covered manager or their direct manager can set or end a cover, so it can be arranged after an unexpected absence.",
+       "rules": [
+        "R2"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Cover applies to purchases already waiting and to new ones on the covered days.",
+       "rules": [
+        "R5"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "The record shows who really decided and for whom.",
+       "rules": [
+        "R13"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Setting and ending a cover each record who did it.",
+       "rules": [
+        "R14"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "The colleague does not borrow the manager's approval limit. On the last step, a stand-in's own limit must be at least the amount.",
+       "rules": [
+        "R8"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A stand-in must not be away, be the requester, have already approved the purchase or be the approver of a later step.",
+       "rules": [
+        "R7"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "The named colleague stands in if eligible. If not, the first eligible person up the manager line does.",
+       "rules": [
+        "R9",
+        "R10"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "If nobody is eligible, the purchase waits with the step's approver.",
+       "rules": [
+        "R11"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A person is treated as away only on the days of a cover set for them. The step's approver can always decide it.",
+       "rules": [
+        "R5",
+        "R6"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "No purchase is ever approved, rejected or expired automatically.",
+       "rules": [
+        "R14"
+       ],
+       "ok": true
+      }
+     ]
+    }
+   },
+   {
+    "t": 250861,
+    "type": "waiting",
+    "station": "tell",
+    "owner": "gtm",
+    "question": "Send this to the customer?",
+    "options": [
+     {
+      "id": "send",
+      "label": "Approve the message"
+     },
+     {
+      "id": "hold",
+      "label": "Hold it"
+     }
+    ],
+    "recommended": "send"
+   },
+   {
+    "t": 250863,
+    "type": "decision",
+    "station": "tell",
+    "owner": "gtm",
+    "choice": "send",
+    "by": "recording"
+   },
+   {
+    "t": 250863,
+    "type": "finished",
+    "station": null,
+    "outcome": "released",
+    "reason": "Released, and the customer message was approved"
+   }
+  ]
+ },
+ {
+  "whyItWasRunAgain": "The release record left out a small problem the reviewer had proved",
+  "events": [
+   {
+    "t": 229532,
+    "type": "agent-start",
+    "station": "tell",
+    "agent": "Launch writer"
+   },
+   {
+    "t": 249846,
+    "type": "agent-done",
+    "station": "tell",
+    "agent": "Launch writer",
+    "model": "claude-sonnet-5-6",
+    "usd": 0.04317,
+    "seconds": 19.5,
+    "turns": 2
+   },
+   {
+    "t": 249846,
+    "type": "launch",
+    "station": "tell",
+    "launch": {
+     "message": {
+      "subject": "Approvals while a manager is on leave",
+      "body": "Dana,\n\nWhen a manager goes on leave, your purchases can stall, as your three pallet orders did last month.\n\nA manager, or their direct manager, can now name a colleague as cover for set dates. The colleague can approve or reject waiting and new purchases, within approval rules; if they aren't eligible for one, the system looks up the manager line for someone who is. History shows who really decided, for example \"Ben approved PO-1041 for Ana\".\n\nOne thing you might expect: the cover gets no email or chat notification, so please let them know.\n\nCould you tell me which manager is next due to be away, and who you'd want covering, so we can check this fits?"
+     },
+     "sales": {
+      "headline": "Managers can name a cover for set dates, and history shows who really decided",
+      "points": [
+       "The manager or their direct manager sets the cover, with a first and last day, both included. The direct manager can still arrange it after an unexpected absence.",
+       "The cover does not get the absent manager's limit. On the last approval step, a stand-in's own limit must be at least the amount. If the named cover isn't eligible, the first eligible person up the manager line stands in; if nobody is, the purchase stays waiting with the original approver.",
+       "For auditors: a stand-in's decision records who decided and for whom, and history shows who set or ended each cover."
+      ],
+      "question": "If nobody sets a cover, will purchases still move on their own?",
+      "answer": "No. There are no reminders, timeouts or automatic escalation, and nothing is approved, rejected or expired automatically. The approver can still decide while away, or their direct manager can set a cover starting that day or later."
+     },
+     "claims": [
+      {
+       "claim": "A manager or their direct manager can set a cover, including after an unexpected absence.",
+       "rules": [
+        "R2"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "A cover names a colleague for set dates, with first and last day both included, starting today or later.",
+       "rules": [
+        "R1"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The cover can approve or reject both waiting and new purchases on the covered days, subject to eligibility rules.",
+       "rules": [
+        "R5",
+        "R7",
+        "R8",
+        "R9",
+        "R13"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The cover does not get the absent manager's limit; on the last step the stand-in's own limit must be at least the amount.",
+       "rules": [
+        "R8"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "If the named cover isn't eligible, the first eligible person up the manager line stands in.",
+       "rules": [
+        "R7",
+        "R8",
+        "R10"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "If nobody is eligible, the purchase stays waiting with the original approver.",
+       "rules": [
+        "R11"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "History records who really decided and for whom, for example \"Ben approved PO-1041 for Ana\".",
+       "rules": [
+        "R13"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "History shows who set or ended each cover.",
+       "rules": [
+        "R14"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The cover gets no email or chat notification.",
+       "rules": [],
+       "leftOut": [
+        "Email or chat notifications to the cover"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "There are no reminders, timeouts or automatic escalation, including when no cover was set.",
+       "rules": [],
+       "leftOut": [
+        "Reminders, timeouts or automatic escalation when nobody acts, including when no cover was set"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "No purchase is approved, rejected or expired automatically.",
+       "rules": [
+        "R14"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The approver can still decide while away.",
+       "rules": [
+        "R6"
+       ],
+       "leftOut": [],
+       "ok": true
+      }
+     ]
+    }
+   },
+   {
+    "t": 249846,
+    "type": "waiting",
+    "station": "tell",
+    "owner": "gtm",
+    "question": "Send this to the customer?",
+    "options": [
+     {
+      "id": "send",
+      "label": "Approve the message"
+     },
+     {
+      "id": "hold",
+      "label": "Hold it"
+     }
+    ],
+    "recommended": "send"
+   },
+   {
+    "t": 249846,
+    "type": "decision",
+    "station": "tell",
+    "owner": "gtm",
+    "choice": "send",
+    "by": "recording"
+   },
+   {
+    "t": 249846,
+    "type": "finished",
+    "station": null,
+    "outcome": "released",
+    "reason": "Released, and the customer message was approved"
+   }
+  ]
+ }
+]

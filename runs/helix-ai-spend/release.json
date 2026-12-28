@@ -1,0 +1,42 @@
+{
+ "product": "Tool Budget",
+ "version": "1.0.0",
+ "previous": null,
+ "build": "e34f622bae320b48",
+ "changed": [
+  "src/rules.js",
+  "src/sample.js",
+  "src/screen.js",
+  "styles.css",
+  "tests/budget.test.js"
+ ],
+ "attempts": 2,
+ "rulesProven": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10",
+  "R11",
+  "R12"
+ ],
+ "openProblems": [
+  {
+   "from": "Independent review",
+   "title": "A lead's To do never shows the answer to a request decided after its month ended",
+   "detail": "A lead asks for money on October 30 and finance declines it on November 2. The request disappears from the lead's To do, and \"Answers this month\" leaves it out because it filters by the month asked for, not the month answered. The lead sees \"Nothing needs you right now\" and learns the answer and its reason only by looking in History."
+  }
+ ],
+ "checksSetAside": [],
+ "approvedBy": "recording",
+ "steps": [
+  "Helix Biosciences",
+  "One in four customers",
+  "Everyone"
+ ]
+}

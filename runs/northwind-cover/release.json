@@ -1,0 +1,43 @@
+{
+ "product": "Northwind Logistics purchase approvals",
+ "version": "1.1.0",
+ "previous": "1.0.0",
+ "build": "0b9b2d0b7a725ce5",
+ "changed": [
+  "src/approvals.js",
+  "src/sample.js",
+  "src/screen.js",
+  "tests/cover.test.js"
+ ],
+ "attempts": 1,
+ "rulesProven": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14"
+ ],
+ "openProblems": [
+  {
+   "from": "Independent review",
+   "title": "Cover dates are shown without the year, so a year-long cover looks like a one-day cover",
+   "detail": "If a manager picks the wrong year for the last day, the confirmation, the Cover tab and the History all show \"Dec 28 to Dec 28\", so nobody notices that the colleague can decide purchases for a whole year. An auditor reading the History cannot tell which dates the cover was really for."
+  }
+ ],
+ "checksSetAside": [],
+ "approvedBy": "recording",
+ "steps": [
+  "Northwind Logistics",
+  "One in four customers",
+  "Everyone"
+ ]
+}

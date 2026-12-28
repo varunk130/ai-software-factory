@@ -1,0 +1,359 @@
+[
+ {
+  "whyItWasRunAgain": "The claim check used to block honest statements about what the product does not do",
+  "events": [
+   {
+    "t": 318885,
+    "type": "agent-start",
+    "station": "tell",
+    "agent": "Launch writer"
+   },
+   {
+    "t": 339559,
+    "type": "agent-done",
+    "station": "tell",
+    "agent": "Launch writer",
+    "model": "claude-sonnet-5-6",
+    "usd": 0.041187,
+    "seconds": 20.3,
+    "turns": 2
+   },
+   {
+    "t": 339560,
+    "type": "launch",
+    "station": "tell",
+    "launch": {
+     "message": {
+      "subject": "Tool Budget: team budgets, warnings and requests for more",
+      "body": "Priit, you told us: \"I only find out what we spent when the invoices arrive.\"\n\nIn Tool Budget, each team gets a monthly budget. Leads type in spend, and each team shows a warning level from 80%. Leads can request extra; a finance person who doesn't lead that team approves or declines. While waiting, the team may also spend the smaller of the request or 10% of its budget, marked not approved. This isn't available after a decline that month, and may not cover everything.\n\nNot yet: email or chat warnings. They show only inside the product.\n\nPlease send your teams, each lead, monthly budgets in whole dollars, and finance people. Every lead needs a finance person other than themselves."
+     },
+     "sales": {
+      "headline": "Monthly AI tool budgets by team, with warnings and finance approval for extra",
+      "points": [
+       "Each team has a monthly budget and logged spend. It shows \"low\" from 80% of the approved amount and \"out\" at 100%. Spend is typed in, with no invoice or card connection, so the figures are only as current as the entries.",
+       "A lead can ask for extra, and finance approves the whole amount or declines with a reason. While the request is pending, a limited holding amount applies: the smaller of the request or 10% of the month's budget, rounded down.",
+       "Be clear about limits before any rollout: no email or chat alerts, no blocking of purchases or tools, and no real sign-in yet. A person picker stands in for sign-in."
+      ],
+      "question": "If nobody in finance answers, does the team's work stop?",
+      "answer": "Tool Budget can't stop a tool or a purchase; it only shows what may be spent. A pending request stays on finance's list until someone decides it. Meanwhile the team may also spend the smaller of the requested amount or 10% of that month's budget. That may not be enough, and it is zero if a request for that month was already declined. There are no email or chat reminders, so finance has to check the product."
+     },
+     "claims": [
+      {
+       "claim": "Each team has one lead and a monthly budget in whole dollars, which repeats monthly until changed.",
+       "rules": [
+        "R1"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Every lead needs a finance person other than themselves, or setup is refused.",
+       "rules": [
+        "R2"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Leads can log spend for their team, and it is entered by naming the tool and amount.",
+       "rules": [
+        "R4"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A team shows \"low\" from 80% of the approved amount and \"out\" at 100% or more. The approved amount is the budget plus approved extra.",
+       "rules": [
+        "R6",
+        "R7"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A team's lead can ask for extra money, with an amount and a reason.",
+       "rules": [
+        "R8"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A finance person who does not lead the team approves the whole amount or declines with a reason.",
+       "rules": [
+        "R9"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A pending request stays on finance's list until a person decides it.",
+       "rules": [
+        "R10"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "While a request is pending, the team may also spend the smaller of the request or 10% of the month's budget (rounded down), marked not approved.",
+       "rules": [
+        "R11"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "The holding amount is zero once the request is decided, and for later requests in a month that already had a decline.",
+       "rules": [
+        "R12"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "NO RULE ID (release record, left out): there are no email or chat notifications; warnings and requests show only inside the product. This will be blocked under the rule-only check. I kept it because Priit asked for warnings and would otherwise expect alerts.",
+       "rules": [],
+       "ok": false
+      },
+      {
+       "claim": "NO RULE ID (release record, left out): spend is typed in, with no invoice, vendor or card connection.",
+       "rules": [],
+       "ok": false
+      },
+      {
+       "claim": "NO RULE ID (release record, left out): the product cannot block purchases or switch off tools.",
+       "rules": [],
+       "ok": false
+      },
+      {
+       "claim": "NO RULE ID (release record, left out): there is no real sign-in; a person picker stands in for it.",
+       "rules": [],
+       "ok": false
+      },
+      {
+       "claim": "Open problems: the release record lists none. The items above are features left out of version 1.0.0.",
+       "rules": [],
+       "ok": false
+      }
+     ]
+    }
+   },
+   {
+    "t": 339560,
+    "type": "waiting",
+    "station": "tell",
+    "owner": "gtm",
+    "question": "Send this to the customer?",
+    "options": [
+     {
+      "id": "send",
+      "label": "Approve the message"
+     },
+     {
+      "id": "hold",
+      "label": "Hold it"
+     }
+    ],
+    "recommended": "hold"
+   },
+   {
+    "t": 339562,
+    "type": "decision",
+    "station": "tell",
+    "owner": "gtm",
+    "choice": "hold",
+    "by": "recording"
+   },
+   {
+    "t": 339562,
+    "type": "finished",
+    "station": null,
+    "outcome": "released",
+    "reason": "Released. The customer message is on hold"
+   }
+  ]
+ },
+ {
+  "whyItWasRunAgain": "The release record left out a small problem the reviewer had proved",
+  "events": [
+   {
+    "t": 318885,
+    "type": "agent-start",
+    "station": "tell",
+    "agent": "Launch writer"
+   },
+   {
+    "t": 337432,
+    "type": "agent-done",
+    "station": "tell",
+    "agent": "Launch writer",
+    "model": "claude-sonnet-5-6",
+    "usd": 0.042136,
+    "seconds": 17.8,
+    "turns": 2
+   },
+   {
+    "t": 337432,
+    "type": "launch",
+    "station": "tell",
+    "launch": {
+     "message": {
+      "subject": "Monthly AI tool budgets for your teams",
+      "body": "Hi Priit,\n\nYou're finding out what your teams spent on AI tools only when the invoices arrive, too late to act on an overspend.\n\nWith Tool Budget, each team gets a monthly budget, leads log spend, and a warning appears at 80%. Leads can ask for more, and finance approves or declines. While a team's first request of the month waits, it has some limited room: with $300 requested on a $1,000 budget, $100, marked not approved.\n\nWarnings and requests show only inside the product, with no email or chat notifications.\n\nCould you send me each team's lead and monthly budget, and the names of your finance people? Each lead needs a finance person other than themselves to act for their team.\n\nBest regards"
+     },
+     "sales": {
+      "headline": "Monthly AI tool budgets by team, with warnings and finance approval for extra money",
+      "points": [
+       "Each team has one lead and a monthly budget. The lead or finance logs spend by typing it in; there is no invoice import or vendor or card connection.",
+       "A team shows \"low\" from 80% of its approved amount and \"out\" at 100%. These warnings appear only inside the product, with no email or chat notifications.",
+       "A lead can ask for extra money with a reason, and a finance person who does not lead that team approves the full amount or declines with a reason. There is no partial approval."
+      ],
+      "question": "What happens if nobody in finance answers before the money runs out?",
+      "answer": "The request stays pending, even after the month ends, until someone approves or declines it. Meanwhile the team may spend a holding amount: the requested sum or 10% of that month's budget (rounded down), whichever is smaller. It is zero if a request from that team for that month was already declined. So it gives limited room, and may not last to month end. The product cannot stop purchases or switch off tools, and it sends no email or chat reminder to finance."
+     },
+     "claims": [
+      {
+       "claim": "Each team has one lead and a monthly budget.",
+       "rules": [
+        "R1"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "Team leads and finance people can log spend, typing it in.",
+       "rules": [
+        "R4"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "There is no invoice import or vendor or card connection.",
+       "rules": [],
+       "leftOut": [
+        "Importing invoices or connecting to vendor or card systems; spend is typed in"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A warning appears from 80% of the approved amount (\"low\"), and the team shows \"out\" at 100% or more.",
+       "rules": [
+        "R6",
+        "R7"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "Warnings and requests show only inside the product, with no email or chat notifications or reminders.",
+       "rules": [],
+       "leftOut": [
+        "Email or chat notifications; warnings and requests show only inside the product"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "A team's lead can ask for extra money, giving a reason.",
+       "rules": [
+        "R8"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "A finance person who does not lead the team can approve the whole requested amount or decline it with a reason.",
+       "rules": [
+        "R9"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "There is no partial approval.",
+       "rules": [],
+       "leftOut": [
+        "Approval limits, multi-step approval and partial approval"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "While a team's first request of the month is pending, it may spend a limited holding amount marked not approved; for $300 requested on a $1,000 budget, that is $100.",
+       "rules": [
+        "R11",
+        "R12"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The holding amount is the smaller of the requested amount and 10% of that month's budget, rounded down.",
+       "rules": [
+        "R11"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The holding amount is zero if a request by that team for that month was already declined.",
+       "rules": [
+        "R12"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "A request stays pending, even after its month ends, until a person approves or declines it.",
+       "rules": [
+        "R10"
+       ],
+       "leftOut": [],
+       "ok": true
+      },
+      {
+       "claim": "The product cannot stop purchases or switch off tools.",
+       "rules": [],
+       "leftOut": [
+        "Blocking purchases or switching off tools; the product shows what may be spent but cannot stop it"
+       ],
+       "ok": true
+      },
+      {
+       "claim": "Setup needs each lead to have a finance person other than themselves who can act for their team.",
+       "rules": [
+        "R2"
+       ],
+       "leftOut": [],
+       "ok": true
+      }
+     ]
+    }
+   },
+   {
+    "t": 337432,
+    "type": "waiting",
+    "station": "tell",
+    "owner": "gtm",
+    "question": "Send this to the customer?",
+    "options": [
+     {
+      "id": "send",
+      "label": "Approve the message"
+     },
+     {
+      "id": "hold",
+      "label": "Hold it"
+     }
+    ],
+    "recommended": "send"
+   },
+   {
+    "t": 337432,
+    "type": "decision",
+    "station": "tell",
+    "owner": "gtm",
+    "choice": "send",
+    "by": "recording"
+   },
+   {
+    "t": 337432,
+    "type": "finished",
+    "station": null,
+    "outcome": "released",
+    "reason": "Released, and the customer message was approved"
+   }
+  ]
+ }
+]

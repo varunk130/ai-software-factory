@@ -1,0 +1,12 @@
+{
+  "name": "Northwind Logistics purchase approvals",
+  "version": "1.1.0",
+  "rules": "src/approvals.js",
+  "editable": [
+    "src/approvals.js",
+    "src/screen.js",
+    "src/sample.js",
+    "styles.css",
+    "tests/"
+  ]
+}
