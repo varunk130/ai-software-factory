@@ -1,0 +1,13 @@
+{
+  "id": "helix-ai-spend",
+  "kind": "new",
+  "base": "products/blank",
+  "title": "Keep AI spending inside team budgets",
+  "customer": "Helix Biosciences",
+  "from": "Priit Salu, finance director",
+  "words": "Eleven of our teams now pay for AI tools and I only find out what we spent when the invoices arrive. In October we were 40% over. I want one place where each team has a monthly budget, team leads log what they spend, and people get a warning before the money runs out. If a team needs more, their lead should ask for it and someone in finance should say yes or no. I don't want work to stop on the 28th of the month because nobody answered.",
+  "value": 180000,
+  "valueNote": "new yearly contract if we can show a working first version",
+  "alsoAsked": 3,
+  "answerBy": "2027-01-15"
+}
