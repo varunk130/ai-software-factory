@@ -1,0 +1,7 @@
+{
+  "name": "ai-software-factory",
+  "version": "1.0.0",
+  "description": "Eight skills that take a request to a checked release: request check, specification, two independent testers, builder, reviewer, referee and launch notes.",
+  "author": { "name": "varunk130" },
+  "license": "MIT"
+}

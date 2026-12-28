@@ -1,0 +1,5 @@
+{
+  "name": "ai-software-factory",
+  "owner": { "name": "varunk130" },
+  "plugins": [{ "name": "ai-software-factory", "source": "./", "description": "Skills for building software with agents and proving that it works" }]
+}
