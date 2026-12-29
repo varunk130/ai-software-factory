@@ -1,0 +1,46 @@
+{
+  "id": "sales-data",
+  "name": "Marketplace Sales",
+  "tools": [
+    {
+      "name": "find_similar_partners",
+      "description": "Finds sales and shares of similar partners. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product or service category of the applicant"
+          },
+          "company_size": {
+            "type": "string",
+            "description": "Size band of the applicant"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "read_category_sales",
+      "description": "Reads marketplace sales for one category. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category to look up"
+          },
+          "months": {
+            "type": "number",
+            "description": "How many past months to include"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    }
+  ]
+}

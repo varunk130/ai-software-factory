@@ -1,0 +1,9 @@
+{
+  "name": "partner-desk",
+  "version": "1.0.0",
+  "description": "Reviews seller applications and drafts replies",
+  "license": "MIT",
+  "author": {
+    "name": "AI Software Factory"
+  }
+}

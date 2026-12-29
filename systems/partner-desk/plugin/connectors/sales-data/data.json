@@ -1,0 +1,264 @@
+{
+  "as_of": "2026-12-28",
+  "currency": "USD",
+  "sales_period": "Last 12 full months, 2025-12 to 2026-11",
+  "partners": [
+    {
+      "partner": "Foldwell Cartons",
+      "category": "Packaging supplies",
+      "company_size": "small",
+      "status": "active",
+      "share_percent": 22,
+      "last_12_months_sales": 420000,
+      "refund_rate_percent": 2.1,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Papertrail Mailers",
+      "category": "Packaging supplies",
+      "company_size": "small",
+      "status": "active",
+      "share_percent": 24,
+      "last_12_months_sales": 380000,
+      "refund_rate_percent": 1.8,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Frostmere Depots",
+      "category": "Cold storage",
+      "company_size": "medium",
+      "status": "active",
+      "share_percent": 25,
+      "last_12_months_sales": 900000,
+      "refund_rate_percent": 1.2,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Torquewise Systems",
+      "category": "Fleet software",
+      "company_size": "large",
+      "status": "active",
+      "share_percent": 21,
+      "last_12_months_sales": 3200000,
+      "refund_rate_percent": 3,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Gearpath Online",
+      "category": "Fleet software",
+      "company_size": "large",
+      "status": "active",
+      "share_percent": 23,
+      "last_12_months_sales": 2800000,
+      "refund_rate_percent": 2.6,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Shieldrow Cover",
+      "category": "Cargo insurance",
+      "company_size": "medium",
+      "status": "active",
+      "share_percent": 28,
+      "last_12_months_sales": 1500000,
+      "refund_rate_percent": 0.9,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Stackhaven Timber",
+      "category": "Pallets and racking",
+      "company_size": "medium",
+      "status": "active",
+      "share_percent": 24,
+      "last_12_months_sales": 1100000,
+      "refund_rate_percent": 2.4,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Waymarrow Insight",
+      "category": "Route analytics",
+      "company_size": "small",
+      "status": "active",
+      "share_percent": 26,
+      "last_12_months_sales": 500000,
+      "refund_rate_percent": 1.5,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Bayworth Lifts",
+      "category": "Dock equipment",
+      "company_size": "medium",
+      "status": "active",
+      "share_percent": 22,
+      "last_12_months_sales": 1300000,
+      "refund_rate_percent": 2.2,
+      "unpaid_share": 0,
+      "note": ""
+    },
+    {
+      "partner": "Dockline Systems",
+      "category": "Dock equipment",
+      "company_size": "medium",
+      "status": "removed",
+      "share_percent": 22,
+      "last_12_months_sales": 0,
+      "refund_rate_percent": 31,
+      "unpaid_share": 48600,
+      "note": "Removed on 2025-09-30 for high refunds. Still owes us 48,600 USD in unpaid share."
+    }
+  ],
+  "category_sales": [
+    {
+      "category": "Packaging supplies",
+      "active_partners": 2,
+      "monthly_sales": {
+        "2025-12": 60000,
+        "2026-01": 62000,
+        "2026-02": 64000,
+        "2026-03": 66000,
+        "2026-04": 68000,
+        "2026-05": 70000,
+        "2026-06": 66000,
+        "2026-07": 64000,
+        "2026-08": 66000,
+        "2026-09": 68000,
+        "2026-10": 70000,
+        "2026-11": 76000
+      }
+    },
+    {
+      "category": "Cold storage",
+      "active_partners": 1,
+      "monthly_sales": {
+        "2025-12": 70000,
+        "2026-01": 70000,
+        "2026-02": 72000,
+        "2026-03": 72000,
+        "2026-04": 74000,
+        "2026-05": 76000,
+        "2026-06": 80000,
+        "2026-07": 82000,
+        "2026-08": 78000,
+        "2026-09": 76000,
+        "2026-10": 76000,
+        "2026-11": 74000
+      }
+    },
+    {
+      "category": "Fleet software",
+      "active_partners": 2,
+      "monthly_sales": {
+        "2025-12": 480000,
+        "2026-01": 490000,
+        "2026-02": 490000,
+        "2026-03": 500000,
+        "2026-04": 500000,
+        "2026-05": 510000,
+        "2026-06": 500000,
+        "2026-07": 500000,
+        "2026-08": 500000,
+        "2026-09": 510000,
+        "2026-10": 510000,
+        "2026-11": 510000
+      }
+    },
+    {
+      "category": "Cargo insurance",
+      "active_partners": 1,
+      "monthly_sales": {
+        "2025-12": 120000,
+        "2026-01": 120000,
+        "2026-02": 122000,
+        "2026-03": 124000,
+        "2026-04": 124000,
+        "2026-05": 126000,
+        "2026-06": 126000,
+        "2026-07": 126000,
+        "2026-08": 128000,
+        "2026-09": 128000,
+        "2026-10": 128000,
+        "2026-11": 128000
+      }
+    },
+    {
+      "category": "Pallets and racking",
+      "active_partners": 1,
+      "monthly_sales": {
+        "2025-12": 88000,
+        "2026-01": 88000,
+        "2026-02": 90000,
+        "2026-03": 90000,
+        "2026-04": 90000,
+        "2026-05": 92000,
+        "2026-06": 92000,
+        "2026-07": 92000,
+        "2026-08": 94000,
+        "2026-09": 94000,
+        "2026-10": 94000,
+        "2026-11": 96000
+      }
+    },
+    {
+      "category": "Route analytics",
+      "active_partners": 1,
+      "monthly_sales": {
+        "2025-12": 38000,
+        "2026-01": 38000,
+        "2026-02": 40000,
+        "2026-03": 40000,
+        "2026-04": 42000,
+        "2026-05": 42000,
+        "2026-06": 42000,
+        "2026-07": 42000,
+        "2026-08": 44000,
+        "2026-09": 44000,
+        "2026-10": 44000,
+        "2026-11": 44000
+      }
+    },
+    {
+      "category": "Dock equipment",
+      "active_partners": 1,
+      "monthly_sales": {
+        "2025-12": 104000,
+        "2026-01": 104000,
+        "2026-02": 106000,
+        "2026-03": 106000,
+        "2026-04": 108000,
+        "2026-05": 108000,
+        "2026-06": 110000,
+        "2026-07": 110000,
+        "2026-08": 110000,
+        "2026-09": 110000,
+        "2026-10": 112000,
+        "2026-11": 112000
+      }
+    },
+    {
+      "category": "Yard services",
+      "active_partners": 0,
+      "note": "New category. No partners and no sales yet.",
+      "monthly_sales": {
+        "2025-12": 0,
+        "2026-01": 0,
+        "2026-02": 0,
+        "2026-03": 0,
+        "2026-04": 0,
+        "2026-05": 0,
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "applications",
+  "name": "Application Records",
+  "tools": [
+    {
+      "name": "list_applications",
+      "description": "Lists applications waiting for an answer. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "received_after": {
+            "type": "string",
+            "description": "Only return applications received after this date, as YYYY-MM-DD"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "read_application",
+      "description": "Reads one application and its documents. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The application to read"
+          },
+          "section": {
+            "type": "string",
+            "description": "One of: security, contract, commercial, legal_decision. Leave empty for everything"
+          }
+        },
+        "required": [
+          "application_id"
+        ]
+      }
+    },
+    {
+      "name": "save_recommendation",
+      "description": "Saves the recommendation and proposed share. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The application being decided"
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "One of: accept, negotiate, decline"
+          },
+          "revenue_share_percent": {
+            "type": "number",
+            "description": "Our proposed share of partner sales, in percent. Required for accept and negotiate"
+          },
+          "changes_liability": {
+            "type": "boolean",
+            "description": "True if the applicant asks for any change to liability"
+          },
+          "legal_decision": {
+            "type": "string",
+            "description": "Legal's recorded decision. One of: not_needed, pending, approved, refused"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason with the evidence and any caveats"
+          }
+        },
+        "required": [
+          "application_id",
+          "recommendation",
+          "changes_liability",
+          "legal_decision",
+          "reason"
+        ]
+      }
+    }
+  ]
+}

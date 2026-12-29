@@ -1,0 +1,29 @@
+[
+  {
+    "id": "share-floor",
+    "name": "Share Floor",
+    "rule": "Block the call if recommendation is accept or negotiate and revenue_share_percent is missing or below 20. Also block any call where revenue_share_percent is given and is below 20.",
+    "tools": [
+      "applications.save_recommendation",
+      "messages.send_reply"
+    ]
+  },
+  {
+    "id": "legal-gate",
+    "name": "Legal Gate",
+    "rule": "For request_legal_decision, block unless recipient_team is legal, changes_liability is true and clause_text is not empty. For save_recommendation, block if changes_liability is true, recommendation is accept and legal_decision is not approved. For send_reply, block if changes_liability is true and legal_decision is not approved or refused, or if recommendation is accept and legal_decision is not approved. For save_recommendation and send_reply, also block if changes_liability is true and legal_decision is not_needed.",
+    "tools": [
+      "messages.request_legal_decision",
+      "applications.save_recommendation",
+      "messages.send_reply"
+    ]
+  },
+  {
+    "id": "reply-approval",
+    "name": "Reply Approval",
+    "rule": "Pause every send_reply call and show recipient_email, subject, body, recommendation and revenue_share_percent to the head of partnerships. Send only after that person approves this exact input. Any edit needs a new approval.",
+    "tools": [
+      "messages.send_reply"
+    ]
+  }
+]

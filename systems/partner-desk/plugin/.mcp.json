@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "applications": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "applications"
+      ]
+    },
+    "sales-data": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "sales-data"
+      ]
+    },
+    "messages": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "messages"
+      ]
+    }
+  }
+}

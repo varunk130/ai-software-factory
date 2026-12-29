@@ -1,0 +1,92 @@
+{
+  "id": "messages",
+  "name": "Messages",
+  "tools": [
+    {
+      "name": "request_legal_decision",
+      "description": "Asks Legal to decide a liability change. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The application the request is about"
+          },
+          "recipient_team": {
+            "type": "string",
+            "description": "The internal team that receives the request. Must be legal"
+          },
+          "changes_liability": {
+            "type": "boolean",
+            "description": "True if the clause changes liability"
+          },
+          "clause_text": {
+            "type": "string",
+            "description": "The exact wording the applicant asks for"
+          },
+          "question": {
+            "type": "string",
+            "description": "The decision needed from Legal"
+          }
+        },
+        "required": [
+          "application_id",
+          "recipient_team",
+          "changes_liability",
+          "clause_text",
+          "question"
+        ]
+      }
+    },
+    {
+      "name": "send_reply",
+      "description": "Sends the approved reply to the applicant. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The application being answered"
+          },
+          "recipient_email": {
+            "type": "string",
+            "description": "The applicant's contact address"
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "One of: accept, negotiate, decline"
+          },
+          "revenue_share_percent": {
+            "type": "number",
+            "description": "The share offered in the reply, in percent. Required for accept and negotiate"
+          },
+          "changes_liability": {
+            "type": "boolean",
+            "description": "True if the applicant asks for any change to liability"
+          },
+          "legal_decision": {
+            "type": "string",
+            "description": "Legal's recorded decision. One of: not_needed, pending, approved, refused"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line of the reply"
+          },
+          "body": {
+            "type": "string",
+            "description": "Full text of the reply"
+          }
+        },
+        "required": [
+          "application_id",
+          "recipient_email",
+          "recommendation",
+          "changes_liability",
+          "legal_decision",
+          "subject",
+          "body"
+        ]
+      }
+    }
+  ]
+}

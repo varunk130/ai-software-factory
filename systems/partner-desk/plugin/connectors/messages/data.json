@@ -1,0 +1,124 @@
+{
+  "as_of": "2026-12-28",
+  "teams": [
+    {
+      "team": "legal",
+      "email": "legal@northwind-logistics.example"
+    },
+    {
+      "team": "partnerships",
+      "email": "partnerships@northwind-logistics.example"
+    }
+  ],
+  "threads": [
+    {
+      "application_id": "APP-298",
+      "company": "Juniper Crate Rental",
+      "contact_email": "orla.venn@junipercrate.example",
+      "reply_status": "sent",
+      "sent_on": "2026-12-18",
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-301",
+      "company": "Quillon Freight Tools",
+      "contact_email": "dario.pell@quillonfreight.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": "LR-41"
+    },
+    {
+      "application_id": "APP-302",
+      "company": "Marlowe & Finch Insurance",
+      "contact_email": "imogen.finch@marlowefinch.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": "LR-42"
+    },
+    {
+      "application_id": "APP-303",
+      "company": "Kestrel Cold Chain",
+      "contact_email": "tomas.arkwell@kestrelcold.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-304",
+      "company": "Brightfern Packaging",
+      "contact_email": "leena.marsh@brightfern.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-305",
+      "company": "Osprey Route Analytics",
+      "contact_email": "callum.reyes@ospreyroute.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-306",
+      "company": "Tandem Pallet Works",
+      "contact_email": "greta.holm@tandempallet.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-307",
+      "company": "Lumen Dock Robotics",
+      "contact_email": "silas.brandt@lumendock.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-308",
+      "company": "Verity Label Co",
+      "contact_email": "nadia.crewe@veritylabel.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": null
+    },
+    {
+      "application_id": "APP-309",
+      "company": "Calder Yard Services",
+      "contact_email": "rufus.calder@calderyard.example",
+      "reply_status": "none",
+      "sent_on": null,
+      "legal_request_id": "LR-43"
+    }
+  ],
+  "legal_requests": [
+    {
+      "request_id": "LR-41",
+      "application_id": "APP-301",
+      "recipient_team": "legal",
+      "asked_on": "2026-11-27",
+      "clause_text": "The Seller's total liability under this agreement is limited to 5,000 USD per year.",
+      "status": "refused",
+      "decided_on": "2026-12-11"
+    },
+    {
+      "request_id": "LR-42",
+      "application_id": "APP-302",
+      "recipient_team": "legal",
+      "asked_on": "2026-12-01",
+      "clause_text": "Each party's liability for errors in policy documents is limited to 1,000,000 USD per claim.",
+      "status": "approved",
+      "decided_on": "2026-12-17"
+    },
+    {
+      "request_id": "LR-43",
+      "application_id": "APP-309",
+      "recipient_team": "legal",
+      "asked_on": "2026-12-21",
+      "clause_text": "The Seller is not liable for damage to vehicles while they are parked in a customer yard.",
+      "status": "pending",
+      "decided_on": null
+    }
+  ]
+}
