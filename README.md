@@ -2,62 +2,67 @@
 
 [![Check](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml/badge.svg)](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml)
 
-Give it a paragraph from a customer. A line of AI agents writes the rules, builds the app, tests it, fixes what fails and drafts the message that goes back to the customer. People make the decisions that matter: what gets built, what gets released and what the customer hears.
+Describe a piece of business work in a few sentences. The factory designs a team of AI agents for it, builds every part, tests the team on hidden cases, repairs what fails and ships it as a Claude Code plugin.
 
 **[Open the demo](https://varunk130.github.io/ai-software-factory/)**. It needs no account and no key.
 
-![The overview page: a customer's paragraph on the left and the working app built from it on the right](docs/overview.jpg)
+![The overview page: a team of agents being built and put to work](docs/overview.jpg)
 
 ## The short version
 
 | | |
 |---|---|
-| **Status** | Working. Three recorded jobs in the demo, and live building on your own computer. No company has used it yet. |
-| **Problem** | Agents write code faster than people can trust it. After companies adopted them, code changes rose 35.7%, finished work rose 13.7%, and the time from review to merge rose 56.1% ([Chen and Stratton, Harvard, December 2026](https://fion.ac/jellyfish.pdf), a working paper covering 655 firms). |
-| **Why now** | More than 40% of pull requests (proposed code changes) on GitHub in September 2026 started with an agent, up from 17% in March ([Octoverse 2026](https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)). |
-| **Idea** | Give the person approving a release evidence they can check in minutes, so they don't have to choose between reading every line and trusting the agent. |
+| **Problem** | 71% of leaders at large US companies say AI agents are already in use ([Zapier, September 2026](https://zapier.com/blog/ai-agents-survey/)). Only 12% of teams are very confident they would quickly notice one getting worse ([LangChain, December 2026](https://langchain.com/state-of-agent-engineering)). |
+| **Opportunity** | Databricks says customers that use evaluation tools put nearly six times more AI projects into production ([January 2026](https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more)). That is a link in its own customer data, not proof of cause. |
+| **Answer** | Write the tests before the agents, and ship only what passes a final exam the builders never see. |
+| **Status** | Working. The demo shows 3 recorded systems, and live building runs on your own Mac. No company uses it yet. |
 
-## What happened when I ran it
+## What it built
 
-| Job | Result | Tests on the final build | Machine time | Model use at list price |
-|---|---|---|---|---|
-| [A new product from a blank page](runs/helix-ai-spend) | Released on attempt 2 | 68 of 68 | 5 min 40 s | $1.19 |
-| [A change to an existing product](runs/northwind-cover) | Released on attempt 1 | 74 of 74 | 4 min 10 s | $0.84 |
-| [A request to edit history before an audit](runs/everwend-history) | Declined, with a safer option | Nothing was built | 8 s | $0.02 |
+| System | Team | Parts, plus an app | First practice checks passed | Repairs | Final exam | Time | Model use at list price |
+|---|---|---|---|---|---|---|---|
+| [Renewal Risk Review](systems/renewal-desk) | Go-to-market | 6 agents, 3 skills, 3 connectors, 3 guardrails | 10 of 12 | 1 | 6 of 6 | 14 min 44 s | $4.03 |
+| [Product Priorities](systems/launch-crew) | Product | 7 agents, 4 skills, 3 connectors, 3 guardrails | 11 of 12 | 1 | 6 of 6 | 10 min 3 s | $3.48 |
+| [Partner Application Desk](systems/partner-desk) | Partnerships | 6 agents, 4 skills, 3 connectors, 3 guardrails | 7 of 12 | 1 | 6 of 6 | 15 min 50 s | $5.48 |
 
-The new product passed every hidden test on its first attempt and still had a serious bug: typing `12,50` recorded $1,250. The reviewer, which runs on a different model, found it and proved it with a failing test. The builder fixed it on the next attempt.
+These are recordings from December 28, 2026. The companies and their data are made up. Every team failed part of its first practice, was repaired once and then passed.
 
-These are three recordings from December 28, 2026. They show how the factory works. They don't show how often it succeeds. The customers and deal values are made up, and the recordings used the suggested answer at each decision.
+I also started one build live from the browser, to check supplier invoices. It passed everything first time in 7 min 22 s, for $1.94 ([recording](earlier/live-invoice-check)).
 
-## How it works
+## What comes out
 
-| Station | Agents do | A person decides |
-|---|---|---|
-| 1. Choose | Find the real need and spot unsafe requests | Product manager: is it worth building? |
-| 2. Specify | Write testable rules and list the open choices | Product manager: what should it do? |
-| 3. Lock the checks | Two testers write hidden tests before any code exists | |
-| 4. Build | Write the product and its own tests | |
-| 5. Check | Run every test, then try to break the build | Product manager, only if a test and a rule disagree |
-| 6. Approve | Put the evidence on one page | Engineering lead: is it good enough? |
-| 7. Release | Show the working product and a sample rollout | |
-| 8. Tell the customer | Draft the message and back up every claim | Go-to-market lead: what do they hear? |
+Every build is a [plugin](https://code.claude.com/docs/en/plugins) with five kinds of parts:
 
-Four choices matter most:
+| Part | What it does |
+|---|---|
+| **Agents** | A lead and its specialists, each with its own model and a short list of tools |
+| **Skills** | Know-how that agents share, and that later builds can reuse |
+| **Connectors** | Links to company systems, built on the open Model Context Protocol (MCP) |
+| **Guardrails** | Code that stops a tool call that breaks a rule, whatever the agent decides |
+| **App** | A screen where a person reads the result and approves what goes out |
 
-- **Two sets of hidden tests.** One is written from the approved rules. The other is written from the customer's own words by an agent that never sees the rules, so it can notice when a rule is wrong.
-- **The builder hears what failed, never how it was tested.** It can't shape the code to fit the test.
-- **The reviewer has to prove it.** A reported problem holds up a release only if it comes with a test that fails.
-- **An approval covers one exact version.** The files are read again at release, and any change stops it.
+## How it builds
 
-### Can it catch a wrong rule?
+1. **Plan.** An architect turns the request into a blueprint. Code sends it back if a part is missing or an action has no guardrail.
+2. **Test first.** A tester invents the company data, plants traps in it and writes the tests. The makers never see them.
+3. **Build.** Each part has its own maker, and they all work at the same time.
+4. **Try it.** Code tests every connector, guardrail and app. Then the whole team does two practice jobs.
+5. **Repair.** A fixer traces a failure to the part that caused it. It gets two tries and leaves a lesson for later builds.
+6. **Final exam.** A third job that the fixer has never seen decides whether the system ships.
 
-In an early build, a manager who handed approvals to their own boss left purchases stuck. All 66 tests written from the rules passed, because the rules were wrong. I ran the customer tester five times against that build, and it caught the problem in all five. Two of the five also raised false alarms, which is why there is a referee.
+### Ideas I borrowed
 
-I wrote the product's promises after finding the bug, so this wasn't a blind test. Everything is in [experiments/wrong-rule](experiments/wrong-rule).
+| Idea | From |
+|---|---|
+| Tests kept away from the builders, and stand-ins for company systems | [StrongDM's software factory](https://factory.strongdm.ai/) |
+| Small tool lists, and a limit on repair attempts | [Stripe's Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) |
+| Lessons and skills that carry over to the next job | [OpenAI's Symphony](https://github.com/openai/symphony) |
+
+Most software factories I found turn tickets into code changes. This one builds agent teams for business work.
 
 ## Run it
 
-Building needs a Mac, [Node.js](https://nodejs.org) 24.2 or newer and [Claude Code](https://claude.com/claude-code), signed in. The recordings and `npm run verify` work on any system with Node. No API key is stored or asked for.
+You need a Mac, [Node.js](https://nodejs.org) 24.2 or newer and [Claude Code](https://claude.com/claude-code), signed in.
 
 ```bash
 git clone https://github.com/varunk130/ai-software-factory
@@ -66,48 +71,48 @@ npm install
 npm start
 ```
 
-Open the address it prints, choose **Watch it work** and type your own idea. The two recorded builds made 7 and 9 calls through my Claude account, and a job that needs every attempt makes more. A job stops once its model use passes $6.
+Open the address it prints and choose **Build your own**. The recorded builds took 10 to 16 minutes. A build stops once its model use passes $12 at list price.
 
 | Command | What it does |
 |---|---|
-| `npm run factory -- helix-ai-spend` | Runs a saved request in the terminal |
-| `npm run factory -- --idea "An app that..."` | Builds your idea in the terminal |
-| `npm run verify` | Reruns every recorded test on every recorded build. Needs no model |
+| `npm run factory -- renewal-desk` | Runs a saved request in the terminal |
+| `npm run factory -- --run renewal-desk "Which renewals in January worry you?"` | Gives a finished team a new job |
+| `npm run verify` | Repeats every part test and rescores every recorded job. Needs no model |
 | `npm test` | Tests the factory and the demo |
 
-The skills also work on their own in Claude Code:
+To use a finished team in Claude Code:
 
 ```
 /plugin marketplace add varunk130/ai-software-factory
-/plugin install ai-software-factory@ai-software-factory
+/plugin install renewal-desk@ai-software-factory
 ```
 
 ## What went wrong
 
-- **My own checks were wrong three times.** One failed an app because its forms open from a button. One mistook the word "from" for a new package. Both times the factory held the release, so I fixed the check and recorded the jobs again. The third marked honest statements about what the app can't do as unproven, and I reran only the last station.
-- **The locks had holes.** Before publishing, I had a separate agent try to break the factory. It got built code to fake passing tests, reach a database outside its folder and slip an edited build past the approval. Each hole is closed, and each attack is now a test in [factory/tests](factory/tests).
-- **The release record hid small problems.** The reviewer had proven one small problem in each app, and the customer message didn't mention them. I fixed the record and reran the last station again. The [earlier messages](runs/helix-ai-spend/earlier-messages.json) are still here.
-- **An idea I dropped: showing the builder the failing test.** It would fix problems faster, but the tests would stop being independent evidence.
+- **Every team failed part of its first practice.** The renewals team read "no unpaid invoices" as a failed lookup and marked healthy customers as risky. One repair fixed it. The lesson, that a clear "none found" is a result, was given to later builds.
+- **A guardrail was too strict.** In the [first launch build](earlier/launch-crew-1), a rule against promising dates stopped a product brief because it quoted the date of an old support ticket. The team held the brief for a person and didn't try to get around the rule.
+- **The first results were too long to read.** I limited each field to 20 words and rebuilt the launch team. The earlier build is still here.
+- **One of my own checks was wrong.** It read text as the number zero, so "at most 15" could pass with no number at all. A test now covers it.
+- **Guardrails reached too far.** With two plugins installed, one plugin's rules could also act on the other's connectors. That is fixed, and there is a test for it.
+- **An idea I dropped: letting the fixer retry the final exam.** More systems would ship, but the exam would become another practice job.
 
 ## Limits
 
-- I haven't compared this with a single agent working alone.
-- The products are small web apps of a few hundred lines that keep their data in memory. Large codebases are untested.
-- The builder and both testers use the same model and can share a blind spot. The reviewer and referee use another model from the same company.
-- New products can be built only on a Mac, because that is the one system where I have locked down and tested the sandbox. [SECURITY.md](SECURITY.md) says what it stops and what it doesn't.
+- A handful of builds shows how the factory works. It doesn't show how often it succeeds.
+- Each version of a team did each job once. Agents can answer the same question differently next time.
+- Claude models write the tests, the agents and the repairs, so they can share a blind spot.
+- The connectors hold made-up data. Nothing here has been connected to a real company system.
+- I haven't compared these teams with a single agent, or with a team that a person set up.
+- New systems can be built only on a Mac, because that is where the sandbox for new code runs. [SECURITY.md](SECURITY.md) says what it stops and what it doesn't.
 
 ## What is in here
 
 | Folder | Contents |
 |---|---|
-| [factory](factory) | The line itself: order, locks, sandbox, live server |
-| [skills](skills) | One page of instructions for each of the eight agents |
-| [products](products) | The two starting points, a blank page and an existing product |
-| [requests](requests) | The three customer requests |
-| [runs](runs) | Full recordings: every event, build, test and cost |
-| [experiments](experiments) | The wrong-rule experiment |
+| [factory](factory) | The factory: makers, tests, repair loop, live server |
+| [systems](systems) | The finished systems with every event, test and run |
+| [earlier](earlier) | The first launch build, which I replaced, and the live test build |
+| [app-line](app-line) | The first version of this factory, which builds a single web app. It made the Tool Budget app in the demo |
 | [demo](demo) | The website |
-
-It builds on earlier work of mine: [ai-workflow-playbooks](https://github.com/varunk130/ai-workflow-playbooks) for the specification, testing and review steps, [ai-pm-agents-suite](https://github.com/varunk130/ai-pm-agents-suite) for turning feedback into a request, [AI-Eval-Skills](https://github.com/varunk130/AI-Eval-Skills) for grading, and [ai-ux-skill-library](https://github.com/varunk130/ai-ux-skill-library) for the screens.
 
 [MIT license](LICENSE)

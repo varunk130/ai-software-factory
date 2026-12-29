@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0, December 28, 2026
+
+- The factory now builds whole agent teams: agents, skills, connectors, guardrails and an app, packed as a Claude Code plugin.
+- Hidden tests come first. Two practice jobs allow repairs, and a final exam the fixer never sees decides what ships.
+- Skills and lessons carry over to later builds.
+- Three recorded systems: renewals, product priorities and partner applications.
+- Live building from the browser on a Mac.
+- A new demo with four pages.
+- The first version, which builds a single web app, moved to `app-line`.
+
 ## 1.0.0, December 28, 2026
 
 - Eight stations that take a request from a customer's words to a checked release and a customer message.
