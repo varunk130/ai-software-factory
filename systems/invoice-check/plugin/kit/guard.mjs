@@ -7,7 +7,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let text = "";
 for await (const chunk of process.stdin) text += chunk;
 const { tool_name, tool_input } = JSON.parse(text);
-const [, connector, tool] = tool_name.match(/^mcp__plugin_[a-z0-9-]+_([a-z0-9-]+)__(\w+)$/) ?? [];
+const [, plugin, connector, tool] = tool_name.match(/^mcp__plugin_([a-z0-9-]+)_([a-z0-9-]+)__(\w+)$/) ?? [];
+// Another plugin may have a connector with the same name. These rules are only for this one.
+if (plugin !== JSON.parse(readFileSync(join(root, ".claude-plugin", "plugin.json"), "utf8")).name) process.exit(0);
 
 const no = (guardrail, reason) => {
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: `[${guardrail}] ${reason}` } }));

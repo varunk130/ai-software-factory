@@ -2,7 +2,7 @@
 name: match-checker
 description: "Compares each unpaid invoice with its order and warehouse receipts, then returns one verdict with evidence."
 model: sonnet
-tools: mcp__plugin_yours-my87qxdi_accounts__list_invoices, mcp__plugin_yours-my87qxdi_accounts__get_invoice, mcp__plugin_yours-my87qxdi_purchasing__get_order, mcp__plugin_yours-my87qxdi_purchasing__list_receipts
+tools: mcp__plugin_invoice-check_accounts__list_invoices, mcp__plugin_invoice-check_accounts__get_invoice, mcp__plugin_invoice-check_purchasing__get_order, mcp__plugin_invoice-check_purchasing__list_receipts
 skills:
   - matching-rules
   - record-copying

@@ -2,7 +2,7 @@
 name: order-reader
 description: "Collects open and recently changed purchase orders, with supplier contacts, lines, ordered quantities and agreed prices copied exactly."
 model: haiku
-tools: mcp__plugin_yours-my87qxdi_purchasing__list_orders, mcp__plugin_yours-my87qxdi_purchasing__get_order
+tools: mcp__plugin_invoice-check_purchasing__list_orders, mcp__plugin_invoice-check_purchasing__get_order
 skills:
   - record-copying
 ---

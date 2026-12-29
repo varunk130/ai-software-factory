@@ -5,10 +5,10 @@ Checks supplier invoices every Friday. Built by the AI Software Factory. The com
 ## Use it
 
 ```bash
-claude --plugin-dir ./yours-my87qxdi
+claude --plugin-dir ./invoice-check
 ```
 
-Then type `/yours-my87qxdi:start` and say what you need.
+Then type `/invoice-check:start` and say what you need.
 
 ## What is inside
 

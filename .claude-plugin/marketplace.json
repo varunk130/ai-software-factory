@@ -18,6 +18,11 @@
       "name": "partner-desk",
       "source": "./systems/partner-desk/plugin",
       "description": "Partner Application Desk: reviews seller applications and drafts replies"
+    },
+    {
+      "name": "invoice-check",
+      "source": "./systems/invoice-check/plugin",
+      "description": "Checks supplier invoices every Friday"
     }
   ]
 }

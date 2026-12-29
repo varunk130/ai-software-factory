@@ -2,7 +2,7 @@
 name: receipt-reader
 description: "Collects what the warehouse received, by order and item, keeping partial deliveries separate and stating the date range covered."
 model: haiku
-tools: mcp__plugin_yours-my87qxdi_purchasing__list_receipts
+tools: mcp__plugin_invoice-check_purchasing__list_receipts
 skills:
   - record-copying
 ---

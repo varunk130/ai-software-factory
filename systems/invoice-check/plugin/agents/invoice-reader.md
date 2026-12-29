@@ -2,7 +2,7 @@
 name: invoice-reader
 description: "Collects every unpaid invoice with all its lines, copied exactly, and reports missing order numbers and failed lookups."
 model: haiku
-tools: mcp__plugin_yours-my87qxdi_accounts__list_invoices, mcp__plugin_yours-my87qxdi_accounts__get_invoice
+tools: mcp__plugin_invoice-check_accounts__list_invoices, mcp__plugin_invoice-check_accounts__get_invoice
 skills:
   - record-copying
 ---

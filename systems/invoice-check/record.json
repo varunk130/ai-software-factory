@@ -1,10 +1,10 @@
 {
- "id": "yours-my87qxdi",
+ "id": "invoice-check",
  "request": {
-  "id": "yours-my87qxdi",
-  "team": "Yours",
-  "customer": "You",
-  "from": "Your request",
+  "id": "invoice-check",
+  "team": "Finance",
+  "customer": "Live test",
+  "from": "Typed into the demo",
   "words": "Every Friday, check supplier invoices against our orders and what the warehouse received. Flag anything that doesn't match and draft a note to the supplier. Nothing gets paid or sent without me."
  },
  "startedAt": "2026-12-29T04:35:52.567Z",
@@ -423,10 +423,10 @@
    "t": 6,
    "type": "request",
    "request": {
-    "id": "yours-my87qxdi",
-    "team": "Yours",
-    "customer": "You",
-    "from": "Your request",
+    "id": "invoice-check",
+    "team": "Finance",
+    "customer": "Live test",
+    "from": "Typed into the demo",
     "words": "Every Friday, check supplier invoices against our orders and what the warehouse received. Flag anything that doesn't match and draft a note to the supplier. Nothing gets paid or sent without me."
    }
   },

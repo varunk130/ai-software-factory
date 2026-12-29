@@ -2,7 +2,7 @@
 name: note-writer
 description: "Drafts one supplier note per confirmed invoice mismatch and submits each for the person's approval before anything is sent."
 model: sonnet
-tools: mcp__plugin_yours-my87qxdi_supplier-mail__send_note
+tools: mcp__plugin_invoice-check_supplier-mail__send_note
 skills:
   - message-writing
 ---
