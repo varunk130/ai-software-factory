@@ -6,16 +6,33 @@ Describe a piece of business work in a few sentences. The factory designs a team
 
 **[Open the demo](https://varunk130.github.io/ai-software-factory/)**. It needs no account and no key.
 
-![The overview page: a team of agents being built and put to work](docs/overview.jpg)
+![The overview page: a short summary, the trends and the opportunity](docs/overview.jpg)
 
 ## The short version
 
 | | |
 |---|---|
-| **Problem** | 71% of leaders at large US companies say AI agents are already in use ([Zapier, September 2026](https://zapier.com/blog/ai-agents-survey/)). Only 12% of teams are very confident they would quickly notice one getting worse ([LangChain, December 2026](https://langchain.com/state-of-agent-engineering)). |
-| **Opportunity** | Databricks says customers that use evaluation tools put nearly six times more AI projects into production ([January 2026](https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more)). That is a link in its own customer data, not proof of cause. |
+| **Problem** | Companies are running AI agents they don't fully trust. 70% of US leaders whose companies are at least piloting agents don't feel they can trust and govern them ([Deloitte, August 2026](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success), 501 leaders). |
+| **Why now** | Agents are live in 71% of large US companies, up from 40% in 2025 ([Zapier, September 2026](https://zapier.com/blog/ai-agents-survey/), 513 managers and executives). |
+| **Opportunity** | Business spending on agent software is forecast at $383 billion in 2027 and $1.08 trillion in 2030. Nearly all of it is agents built into other software (Gartner, October 2026, [reported by Software Strategies](https://softwarestrategiesblog.com/2026/12/07/roundup-agentic-ai-forecasts-market-estimates-2027/); I haven't seen the original report). |
 | **Answer** | Write the tests before the agents, and ship only what passes a final exam the builders never see. |
 | **Status** | Working. The demo shows 3 recorded systems, and live building runs on your own Mac. No company uses it yet. |
+
+## The trends
+
+| Trend | Figure | Source |
+|---|---|---|
+| Agents work in teams | Use of multi-agent systems grew 327% in under four months, or about 4.3 times | [Databricks, January 2026](https://www.databricks.com/resources/ebook/state-of-ai-agents), its own customers |
+| Security holds agents back | 33% call security and compliance their top blocker, up from 16% a year earlier | [LangChain, December 2026](https://langchain.com/state-of-agent-engineering), 1,106 people |
+| Testing goes with getting live | Companies that use evaluation tools put nearly six times more AI into production. This is a link, not proof of cause | [Databricks, January 2026](https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more), its own customers |
+
+## The problems it solves
+
+| Problem | What the factory does |
+|---|---|
+| 70% can't yet trust and govern their agents (Deloitte) | A guardrail checks every action that changes something |
+| Only 12% are very confident they would notice an agent getting worse (LangChain) | Every team comes with tests that can be run again |
+| Only 5% call their processes highly prepared for agents (Deloitte) | It starts from a few plain sentences and designs the rest |
 
 ## What it built
 
