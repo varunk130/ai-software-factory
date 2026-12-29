@@ -1,0 +1,22 @@
+{
+  "id": "sales-records",
+  "name": "Sales Records",
+  "tools": [
+    {
+      "name": "get_account_revenue",
+      "description": "Returns yearly revenue and open deals. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_name": {
+            "type": "string",
+            "description": "Customer or prospect named in the feedback"
+          }
+        },
+        "required": [
+          "account_name"
+        ]
+      }
+    }
+  ]
+}

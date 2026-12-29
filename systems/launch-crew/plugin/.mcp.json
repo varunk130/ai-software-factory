@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "customer-feedback": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "customer-feedback"
+      ]
+    },
+    "sales-records": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "sales-records"
+      ]
+    },
+    "product-workspace": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "product-workspace"
+      ]
+    }
+  }
+}

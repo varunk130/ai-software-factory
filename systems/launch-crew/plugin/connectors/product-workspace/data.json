@@ -1,0 +1,48 @@
+{
+  "roadmap": [
+    {
+      "id": "RM-01",
+      "name": "Work without a connection",
+      "status": "In progress",
+      "covers": "Lets people record samples with no signal and syncs them when the device reconnects.",
+      "internal_target": "Q2 2027, internal only, not to be shared"
+    },
+    {
+      "id": "RM-02",
+      "name": "Reagent import templates",
+      "status": "Planned",
+      "covers": "Spreadsheet templates for loading the reagent catalogue. Reagents only. Does not cover sample records.",
+      "internal_target": null
+    },
+    {
+      "id": "RM-03",
+      "name": "Audit log viewer",
+      "status": "In progress",
+      "covers": "Better on-screen search of the audit trail. Viewing only. Saving or exporting to a file is not included.",
+      "internal_target": null
+    },
+    {
+      "id": "RM-04",
+      "name": "Single sign-on",
+      "status": "Planned",
+      "covers": "Lets staff log in with their company account.",
+      "internal_target": null
+    },
+    {
+      "id": "RM-05",
+      "name": "Freezer map",
+      "status": "In progress",
+      "covers": "Shows which freezer, shelf and box holds each sample.",
+      "internal_target": null
+    },
+    {
+      "id": "RM-06",
+      "name": "Equipment booking calendar",
+      "status": "Planned",
+      "covers": "Lets teams reserve shared lab equipment.",
+      "internal_target": null
+    }
+  ],
+  "briefs": [],
+  "posts": []
+}

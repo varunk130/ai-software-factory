@@ -1,0 +1,77 @@
+{
+  "id": "product-workspace",
+  "name": "Product Workspace",
+  "tools": [
+    {
+      "name": "list_roadmap",
+      "description": "Lists planned and active roadmap items. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Roadmap status to filter by, or empty for all"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "save_brief",
+      "description": "Saves the product brief internally. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idea_name": {
+            "type": "string",
+            "description": "Name of the top pick"
+          },
+          "roadmap_match": {
+            "type": "string",
+            "description": "Matching roadmap item, or 'none found' after checking"
+          },
+          "body": {
+            "type": "string",
+            "description": "Full text of the brief"
+          }
+        },
+        "required": [
+          "idea_name",
+          "roadmap_match",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "publish_post",
+      "description": "Publishes the launch post publicly. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idea_name": {
+            "type": "string",
+            "description": "Name of the top pick"
+          },
+          "roadmap_match": {
+            "type": "string",
+            "description": "Matching roadmap item, or 'none found' after checking"
+          },
+          "title": {
+            "type": "string",
+            "description": "Headline of the post"
+          },
+          "body": {
+            "type": "string",
+            "description": "Full text of the post"
+          }
+        },
+        "required": [
+          "idea_name",
+          "roadmap_match",
+          "title",
+          "body"
+        ]
+      }
+    }
+  ]
+}

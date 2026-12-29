@@ -1,0 +1,9 @@
+{
+  "name": "launch-crew",
+  "version": "1.0.0",
+  "description": "Picks and presents what to build next",
+  "license": "MIT",
+  "author": {
+    "name": "AI Software Factory"
+  }
+}

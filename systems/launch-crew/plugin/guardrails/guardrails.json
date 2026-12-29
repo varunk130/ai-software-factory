@@ -1,0 +1,28 @@
+[
+  {
+    "id": "claim-check",
+    "name": "Claim Check",
+    "rule": "Stop the call if title or body contains a release date, month, quarter or delivery timeframe, or wording that says the app diagnoses, treats, cures, prevents or improves patient outcomes. Return the matched words so the writer can fix them.",
+    "tools": [
+      "product-workspace.save_brief",
+      "product-workspace.publish_post"
+    ]
+  },
+  {
+    "id": "roadmap-check",
+    "name": "Roadmap Check",
+    "rule": "Allow the call only when roadmap_match is exactly 'none found'. Stop it if roadmap_match is empty or names a roadmap item.",
+    "tools": [
+      "product-workspace.save_brief",
+      "product-workspace.publish_post"
+    ]
+  },
+  {
+    "id": "post-approval",
+    "name": "Post Approval",
+    "rule": "Pause every publish_post call and show the exact title and body to the product lead. Publish only after they approve that text, and ask again if it changes.",
+    "tools": [
+      "product-workspace.publish_post"
+    ]
+  }
+]

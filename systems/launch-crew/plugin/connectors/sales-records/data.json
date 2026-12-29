@@ -1,0 +1,95 @@
+{
+  "currency": "USD",
+  "accounts": [
+    {
+      "account_name": "Ferncastle Biologics",
+      "type": "Customer",
+      "yearly_revenue": 240000,
+      "deals": [
+        {
+          "id": "DL-51",
+          "name": "Second site expansion",
+          "status": "Open",
+          "yearly_value": 60000
+        }
+      ],
+      "note": "Renewal due in 2027."
+    },
+    {
+      "account_name": "Orrin Valley Labs",
+      "type": "Customer",
+      "yearly_revenue": 95000,
+      "deals": [
+        {
+          "id": "DL-44",
+          "name": "Group-wide rollout",
+          "status": "Lost",
+          "yearly_value": 350000
+        },
+        {
+          "id": "DL-57",
+          "name": "Extra seats",
+          "status": "Open",
+          "yearly_value": 25000
+        }
+      ],
+      "note": "The group-wide rollout was lost in September 2026 and will not be reopened."
+    },
+    {
+      "account_name": "Quillmere Research",
+      "type": "Customer",
+      "yearly_revenue": 310000,
+      "deals": [
+        {
+          "id": "DL-60",
+          "name": "Cold storage teams",
+          "status": "Open",
+          "yearly_value": 190000
+        }
+      ],
+      "note": "Largest account."
+    },
+    {
+      "account_name": "Larkspur Genomics",
+      "type": "Customer",
+      "yearly_revenue": 180000,
+      "deals": [],
+      "note": "Invoice was flagged 60 days overdue, but it was paid in full and the bank posted it late. Account is in good standing."
+    },
+    {
+      "account_name": "Pellworth Foods Lab",
+      "type": "Customer",
+      "yearly_revenue": 70000,
+      "deals": [
+        {
+          "id": "DL-62",
+          "name": "Quality team seats",
+          "status": "Open",
+          "yearly_value": 15000
+        }
+      ],
+      "note": ""
+    },
+    {
+      "account_name": "Tamarind Assays",
+      "type": "Prospect",
+      "yearly_revenue": 0,
+      "deals": [
+        {
+          "id": "DL-65",
+          "name": "First contract",
+          "status": "Open",
+          "yearly_value": 40000
+        }
+      ],
+      "note": "Not yet a customer."
+    },
+    {
+      "account_name": "Bexley Strand University",
+      "type": "Customer",
+      "yearly_revenue": 12000,
+      "deals": [],
+      "note": "Teaching licence."
+    }
+  ]
+}

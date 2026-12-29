@@ -1,0 +1,81 @@
+{
+  "id": "customer-feedback",
+  "name": "Customer Feedback",
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Finds support tickets about the app. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day of the month under review"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day of the month under review"
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to narrow the search"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    },
+    {
+      "name": "search_calls",
+      "description": "Finds product requests in sales calls. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day of the month under review"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day of the month under review"
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to narrow the search"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    },
+    {
+      "name": "search_reviews",
+      "description": "Finds public reviews of the app. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day of the month under review"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day of the month under review"
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to narrow the search"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    }
+  ]
+}
