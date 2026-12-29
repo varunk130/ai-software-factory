@@ -1,0 +1,80 @@
+{
+  "id": "accounts",
+  "name": "Accounts",
+  "tools": [
+    {
+      "name": "list_invoices",
+      "description": "Lists invoices by date, status or order. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "received_since": {
+            "type": "string",
+            "description": "Earliest invoice arrival date, as YYYY-MM-DD"
+          },
+          "status": {
+            "type": "string",
+            "description": "Invoice status to include, such as unpaid or paid"
+          },
+          "order_number": {
+            "type": "string",
+            "description": "Order whose current and earlier invoices are needed"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_invoice",
+      "description": "Returns one invoice with every line. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "description": "Invoice number exactly as recorded"
+          },
+          "supplier_id": {
+            "type": "string",
+            "description": "Supplier who issued the invoice"
+          }
+        },
+        "required": [
+          "invoice_number",
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "set_invoice_status",
+      "description": "Marks an invoice checked or on hold. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "description": "Invoice number exactly as recorded"
+          },
+          "supplier_id": {
+            "type": "string",
+            "description": "Supplier who issued the invoice"
+          },
+          "status": {
+            "type": "string",
+            "description": "New status: checked or on_hold only"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason for the new status"
+          }
+        },
+        "required": [
+          "invoice_number",
+          "supplier_id",
+          "status",
+          "reason"
+        ]
+      }
+    }
+  ]
+}

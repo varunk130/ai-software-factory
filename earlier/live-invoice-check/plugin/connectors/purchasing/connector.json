@@ -1,0 +1,58 @@
+{
+  "id": "purchasing",
+  "name": "Orders and Stock",
+  "tools": [
+    {
+      "name": "list_orders",
+      "description": "Lists purchase orders by status or date. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Order status to include, such as open or closed"
+          },
+          "updated_since": {
+            "type": "string",
+            "description": "Earliest change date, as YYYY-MM-DD"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Returns order lines, prices and supplier contact. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_number": {
+            "type": "string",
+            "description": "Purchase order number exactly as recorded"
+          }
+        },
+        "required": [
+          "order_number"
+        ]
+      }
+    },
+    {
+      "name": "list_receipts",
+      "description": "Lists quantities the warehouse received. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "received_since": {
+            "type": "string",
+            "description": "Earliest delivery date, as YYYY-MM-DD"
+          },
+          "order_number": {
+            "type": "string",
+            "description": "Order whose full delivery history is needed"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

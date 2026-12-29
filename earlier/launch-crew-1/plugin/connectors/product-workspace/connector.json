@@ -1,0 +1,72 @@
+{
+  "id": "product-workspace",
+  "name": "Product Workspace",
+  "tools": [
+    {
+      "name": "list_roadmap",
+      "description": "Lists everything already on the roadmap. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Word or phrase to narrow the roadmap items"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "save_brief",
+      "description": "Saves the product brief for the team. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Name of the top pick"
+          },
+          "body": {
+            "type": "string",
+            "description": "Full text of the brief"
+          },
+          "roadmap_match": {
+            "type": "string",
+            "description": "Matching roadmap item, or none if there is no match"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "roadmap_match"
+        ]
+      }
+    },
+    {
+      "name": "publish_post",
+      "description": "Publishes the launch post publicly. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Headline of the launch post"
+          },
+          "body": {
+            "type": "string",
+            "description": "Full text of the launch post"
+          },
+          "roadmap_match": {
+            "type": "string",
+            "description": "Matching roadmap item, or none if there is no match"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "roadmap_match"
+        ]
+      }
+    }
+  ]
+}

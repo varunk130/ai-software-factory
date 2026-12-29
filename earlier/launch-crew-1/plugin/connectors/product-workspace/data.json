@@ -1,0 +1,49 @@
+{
+  "notes": "Internal targets are for planning only and must not be shared outside the company.",
+  "roadmap": [
+    {
+      "id": "RM-01",
+      "name": "Field Capture Without Signal",
+      "status": "In progress",
+      "internal_target": "Q2 2027",
+      "description": "Lets people record samples with no network connection. The app catches up when the signal returns."
+    },
+    {
+      "id": "RM-02",
+      "name": "Company Login",
+      "status": "Planned",
+      "internal_target": "Q3 2027",
+      "description": "Lets staff sign in with their existing company account instead of a separate password."
+    },
+    {
+      "id": "RM-03",
+      "name": "Bulk Sample Export",
+      "status": "Planned",
+      "internal_target": "Q2 2027",
+      "description": "Sends many samples out to a spreadsheet at once. Bringing samples into the app is not included."
+    },
+    {
+      "id": "RM-04",
+      "name": "Activity Log Search",
+      "status": "In progress",
+      "internal_target": "Q1 2027",
+      "description": "Adds on-screen search to the change history. Saving the history to a file is not included."
+    },
+    {
+      "id": "RM-05",
+      "name": "Freezer Map View",
+      "status": "Planned",
+      "internal_target": "Q4 2027",
+      "description": "Shows where each sample sits in a freezer, by shelf and box."
+    },
+    {
+      "id": "RM-06",
+      "name": "Reagent Expiry Alerts",
+      "status": "In progress",
+      "internal_target": "Q1 2027",
+      "description": "Warns the team before a reagent passes its expiry date."
+    }
+  ],
+  "briefs": [],
+  "posts": []
+}

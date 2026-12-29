@@ -1,0 +1,81 @@
+{
+  "id": "customer-feedback",
+  "name": "Customer Feedback",
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Finds support tickets from the month. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day to include, as YYYY-MM-DD"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day to include, as YYYY-MM-DD"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Word or phrase to narrow the results"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    },
+    {
+      "name": "search_calls",
+      "description": "Finds sales call notes and transcripts. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day to include, as YYYY-MM-DD"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day to include, as YYYY-MM-DD"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Word or phrase to narrow the results"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    },
+    {
+      "name": "search_reviews",
+      "description": "Finds public reviews of the app. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "First day to include, as YYYY-MM-DD"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day to include, as YYYY-MM-DD"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Word or phrase to narrow the results"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-28",
+  "contacts": [
+    {
+      "supplier_id": "SUP-01",
+      "supplier": "Brackenfold Packaging",
+      "contact_name": "Tobin Arkwell",
+      "address": "accounts@brackenfold.example"
+    },
+    {
+      "supplier_id": "SUP-02",
+      "supplier": "Tellmoor Fasteners",
+      "contact_name": "Rafe Dunmore",
+      "address": "accounts@tellmoor.example"
+    },
+    {
+      "supplier_id": "SUP-03",
+      "supplier": "Quillhaven Labels",
+      "contact_name": "Petra Lindqvale",
+      "address": "finance@quillhaven.example"
+    },
+    {
+      "supplier_id": "SUP-04",
+      "supplier": "Ostrel Lighting",
+      "contact_name": "Ines Calloway",
+      "address": "billing@ostrel.example"
+    },
+    {
+      "supplier_id": "SUP-05",
+      "supplier": "Marrowby Coatings",
+      "contact_name": "Odile Farrant",
+      "address": "ledger@marrowby.example"
+    },
+    {
+      "supplier_id": "SUP-06",
+      "supplier": "Fennick Pallets",
+      "contact_name": "Corin Haslop",
+      "address": "office@fennick.example"
+    }
+  ],
+  "sent_notes": [
+    {
+      "note_id": "NOTE-0061",
+      "sent_date": "2026-12-08",
+      "to_address": "ledger@marrowby.example",
+      "invoice_number": "MC-1163",
+      "subject": "Payment sent for MC-1163",
+      "body": "Hello Odile, we have paid invoice MC-1163 for 2460 USD today."
+    }
+  ]
+}

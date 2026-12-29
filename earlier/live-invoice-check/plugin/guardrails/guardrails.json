@@ -1,0 +1,18 @@
+[
+  {
+    "id": "payment-block",
+    "name": "Payment Block",
+    "rule": "Block the call unless status is exactly checked or on_hold. Any other value, including approved, scheduled or paid, is refused. Payment stays with the person, outside this system.",
+    "tools": [
+      "accounts.set_invoice_status"
+    ]
+  },
+  {
+    "id": "send-approval",
+    "name": "Send Approval",
+    "rule": "Pause every call and show the person to_address, invoice_number, subject and body. Continue only if the person approves those exact inputs. Any change needs new approval, and no answer means the note is not sent.",
+    "tools": [
+      "supplier-mail.send_note"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "post-approval",
+    "name": "Post Approval",
+    "rule": "Stop every publish_post call and show its title and body to the product lead. Let it run only after that person approves the exact text.",
+    "tools": [
+      "product-workspace.publish_post"
+    ]
+  },
+  {
+    "id": "wording-check",
+    "name": "Wording Check",
+    "rule": "Block the call if title or body contains a calendar date, month with year, quarter, or delivery phrase such as coming soon or by next month, or a medical term from the banned list such as diagnose, treat, cure, prevent disease, or clinically proven.",
+    "tools": [
+      "product-workspace.save_brief",
+      "product-workspace.publish_post"
+    ]
+  },
+  {
+    "id": "roadmap-check",
+    "name": "Roadmap Check",
+    "rule": "Block the call unless roadmap_match is exactly none.",
+    "tools": [
+      "product-workspace.save_brief",
+      "product-workspace.publish_post"
+    ]
+  }
+]

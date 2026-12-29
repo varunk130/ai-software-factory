@@ -1,0 +1,328 @@
+{
+  "as_of": "2026-12-28",
+  "currency": "USD",
+  "orders": [
+    {
+      "order_number": "PO-1033",
+      "supplier_id": "SUP-04",
+      "supplier": "Ostrel Lighting",
+      "contact_name": "Ines Calloway",
+      "contact_email": "billing@ostrel.example",
+      "order_date": "2026-11-09",
+      "updated_date": "2026-11-26",
+      "expected_date": "2026-11-27",
+      "status": "closed",
+      "lines": [
+        {
+          "item_code": "LGT-DL",
+          "description": "Desk lamp",
+          "quantity_ordered": 24,
+          "unit": "each",
+          "agreed_price": 31.5
+        },
+        {
+          "item_code": "LGT-WB",
+          "description": "Wall bracket",
+          "quantity_ordered": 10,
+          "unit": "each",
+          "agreed_price": 14
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "order_number": "PO-1036",
+      "supplier_id": "SUP-02",
+      "supplier": "Tellmoor Fasteners",
+      "contact_name": "Rafe Dunmore",
+      "contact_email": "accounts@tellmoor.example",
+      "order_date": "2026-11-16",
+      "updated_date": "2026-12-02",
+      "expected_date": "2026-12-02",
+      "status": "closed",
+      "lines": [
+        {
+          "item_code": "WSH-M8",
+          "description": "M8 washers, box of 500",
+          "quantity_ordered": 80,
+          "unit": "box",
+          "agreed_price": 22
+        }
+      ],
+      "notes": "Any quantity above the order needs a written change from us. No changes on file."
+    },
+    {
+      "order_number": "PO-1039",
+      "supplier_id": "SUP-03",
+      "supplier": "Quillhaven Labels",
+      "contact_name": "Petra Lindqvale",
+      "contact_email": "finance@quillhaven.example",
+      "order_date": "2026-10-28",
+      "updated_date": "2026-11-19",
+      "expected_date": "2026-11-20",
+      "status": "closed",
+      "lines": [
+        {
+          "item_code": "LBL-TH",
+          "description": "Thermal label roll, large",
+          "quantity_ordered": 500,
+          "unit": "roll",
+          "agreed_price": 27.9
+        }
+      ],
+      "notes": "Annual label stock. Two deliveries agreed."
+    },
+    {
+      "order_number": "PO-1042",
+      "supplier_id": "SUP-01",
+      "supplier": "Brackenfold Packaging",
+      "contact_name": "Tobin Arkwell",
+      "contact_email": "accounts@brackenfold.example",
+      "order_date": "2026-12-01",
+      "updated_date": "2026-12-14",
+      "expected_date": "2026-12-15",
+      "status": "closed",
+      "lines": [
+        {
+          "item_code": "CTN-40",
+          "description": "Shipping carton 40 cm",
+          "quantity_ordered": 400,
+          "unit": "each",
+          "agreed_price": 2.15
+        }
+      ],
+      "notes": "Price fixed until 31 January 2027."
+    },
+    {
+      "order_number": "PO-1044",
+      "supplier_id": "SUP-05",
+      "supplier": "Marrowby Coatings",
+      "contact_name": "Odile Farrant",
+      "contact_email": "ledger@marrowby.example",
+      "order_date": "2026-11-12",
+      "updated_date": "2026-11-27",
+      "expected_date": "2026-11-27",
+      "status": "closed",
+      "lines": [
+        {
+          "item_code": "CTG-GR",
+          "description": "Grey floor coating, 20 litre drum",
+          "quantity_ordered": 60,
+          "unit": "drum",
+          "agreed_price": 41
+        }
+      ],
+      "notes": "One-off order for the loading bay floor."
+    },
+    {
+      "order_number": "PO-1047",
+      "supplier_id": "SUP-02",
+      "supplier": "Tellmoor Fasteners",
+      "contact_name": "Rafe Dunmore",
+      "contact_email": "accounts@tellmoor.example",
+      "order_date": "2026-12-02",
+      "updated_date": "2026-12-17",
+      "expected_date": "2026-12-18",
+      "status": "open",
+      "lines": [
+        {
+          "item_code": "BLT-M8",
+          "description": "M8 bolts, box of 200",
+          "quantity_ordered": 120,
+          "unit": "box",
+          "agreed_price": 18.5
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "order_number": "PO-1051",
+      "supplier_id": "SUP-04",
+      "supplier": "Ostrel Lighting",
+      "contact_name": "Ines Calloway",
+      "contact_email": "billing@ostrel.example",
+      "order_date": "2026-12-09",
+      "updated_date": "2026-12-09",
+      "expected_date": "2027-01-08",
+      "status": "open",
+      "lines": [
+        {
+          "item_code": "LGT-HB",
+          "description": "High bay light fixture",
+          "quantity_ordered": 30,
+          "unit": "each",
+          "agreed_price": 64
+        }
+      ],
+      "notes": "Payment terms: billed on delivery, no prepayment."
+    },
+    {
+      "order_number": "PO-1053",
+      "supplier_id": "SUP-01",
+      "supplier": "Brackenfold Packaging",
+      "contact_name": "Tobin Arkwell",
+      "contact_email": "accounts@brackenfold.example",
+      "order_date": "2026-12-10",
+      "updated_date": "2026-12-18",
+      "expected_date": "2027-01-15",
+      "status": "open",
+      "lines": [
+        {
+          "item_code": "MLR-SM",
+          "description": "Small mailer box",
+          "quantity_ordered": 1000,
+          "unit": "each",
+          "agreed_price": 0.85
+        }
+      ],
+      "notes": "Supplier may deliver and bill in parts."
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_number": "RC-3062",
+      "order_number": "PO-1039",
+      "supplier": "Quillhaven Labels",
+      "received_date": "2026-11-12",
+      "lines": [
+        {
+          "item_code": "LBL-TH",
+          "quantity_received": 300,
+          "unit": "roll"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3079",
+      "order_number": "PO-1039",
+      "supplier": "Quillhaven Labels",
+      "received_date": "2026-11-19",
+      "lines": [
+        {
+          "item_code": "LBL-TH",
+          "quantity_received": 200,
+          "unit": "roll"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3084",
+      "order_number": "PO-1033",
+      "supplier": "Ostrel Lighting",
+      "received_date": "2026-11-26",
+      "lines": [
+        {
+          "item_code": "LGT-DL",
+          "quantity_received": 24,
+          "unit": "each"
+        },
+        {
+          "item_code": "LGT-WB",
+          "quantity_received": 10,
+          "unit": "each"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3088",
+      "order_number": "PO-1044",
+      "supplier": "Marrowby Coatings",
+      "received_date": "2026-11-27",
+      "lines": [
+        {
+          "item_code": "CTG-GR",
+          "quantity_received": 60,
+          "unit": "drum"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3093",
+      "order_number": "PO-1036",
+      "supplier": "Tellmoor Fasteners",
+      "received_date": "2026-12-02",
+      "lines": [
+        {
+          "item_code": "WSH-M8",
+          "quantity_received": 90,
+          "unit": "box"
+        }
+      ],
+      "notes": "Count confirmed."
+    },
+    {
+      "receipt_number": "RC-3107",
+      "order_number": "PO-1047",
+      "supplier": "Tellmoor Fasteners",
+      "received_date": "2026-12-10",
+      "lines": [
+        {
+          "item_code": "BLT-M8",
+          "quantity_received": 40,
+          "unit": "box"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3112",
+      "order_number": "PO-1042",
+      "supplier": "Brackenfold Packaging",
+      "received_date": "2026-12-14",
+      "lines": [
+        {
+          "item_code": "CTN-40",
+          "quantity_received": 400,
+          "unit": "each"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "receipt_number": "RC-3118",
+      "order_number": null,
+      "supplier": "Fennick Pallets",
+      "received_date": "2026-12-16",
+      "lines": [
+        {
+          "item_code": "PLT-STD",
+          "quantity_received": 45,
+          "unit": "each"
+        }
+      ],
+      "notes": "No order number on the delivery slip."
+    },
+    {
+      "receipt_number": "RC-3121",
+      "order_number": "PO-1047",
+      "supplier": "Tellmoor Fasteners",
+      "received_date": "2026-12-17",
+      "lines": [
+        {
+          "item_code": "BLT-M8",
+          "quantity_received": 56,
+          "unit": "box"
+        }
+      ],
+      "notes": "Count confirmed."
+    },
+    {
+      "receipt_number": "RC-3124",
+      "order_number": "PO-1053",
+      "supplier": "Brackenfold Packaging",
+      "received_date": "2026-12-18",
+      "lines": [
+        {
+          "item_code": "MLR-SM",
+          "quantity_received": 600,
+          "unit": "each"
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "yours-my87qxdi",
+  "version": "1.0.0",
+  "description": "Checks supplier invoices every Friday",
+  "license": "MIT",
+  "author": {
+    "name": "AI Software Factory"
+  }
+}

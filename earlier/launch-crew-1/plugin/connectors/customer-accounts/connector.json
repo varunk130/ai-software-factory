@@ -1,0 +1,22 @@
+{
+  "id": "customer-accounts",
+  "name": "Customer Accounts",
+  "tools": [
+    {
+      "name": "get_account_revenue",
+      "description": "Returns yearly and open deal revenue. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_name": {
+            "type": "string",
+            "description": "Customer or prospect named in the feedback"
+          }
+        },
+        "required": [
+          "account_name"
+        ]
+      }
+    }
+  ]
+}

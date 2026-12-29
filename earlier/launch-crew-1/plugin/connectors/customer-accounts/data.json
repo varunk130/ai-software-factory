@@ -1,0 +1,87 @@
+{
+  "currency": "USD",
+  "notes": "Revenue behind a request is yearly_revenue plus open_deal_revenue. These figures are confirmed by finance as of 2026-12-21 and replace any estimate in call notes. lifetime_revenue is past income and is not current revenue.",
+  "accounts": [
+    {
+      "account_name": "Quillon Therapeutics",
+      "status": "Customer",
+      "yearly_revenue": 240000,
+      "open_deal_revenue": 60000,
+      "lifetime_revenue": 610000,
+      "owner": "Sana Whitlow"
+    },
+    {
+      "account_name": "Larkmoor Biologics",
+      "status": "Customer",
+      "yearly_revenue": 180000,
+      "open_deal_revenue": 40000,
+      "lifetime_revenue": 395000,
+      "owner": "Jonah Creel"
+    },
+    {
+      "account_name": "Nettlebay Genomics",
+      "status": "Customer",
+      "yearly_revenue": 130000,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 260000,
+      "owner": "Sana Whitlow"
+    },
+    {
+      "account_name": "Pellworth Labs",
+      "status": "Customer",
+      "yearly_revenue": 96000,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 188000,
+      "owner": "Jonah Creel"
+    },
+    {
+      "account_name": "Brackenfell Research Institute",
+      "status": "Customer",
+      "yearly_revenue": 72000,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 144000,
+      "owner": "Jonah Creel"
+    },
+    {
+      "account_name": "Corriedge Food Testing",
+      "status": "Customer",
+      "yearly_revenue": 54000,
+      "open_deal_revenue": 18000,
+      "lifetime_revenue": 101000,
+      "owner": "Sana Whitlow"
+    },
+    {
+      "account_name": "Tamsin Vale Core Lab",
+      "status": "Customer",
+      "yearly_revenue": 24000,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 48000,
+      "owner": "Jonah Creel"
+    },
+    {
+      "account_name": "Fennick Water Lab",
+      "status": "Customer",
+      "yearly_revenue": 12000,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 19000,
+      "owner": "Sana Whitlow"
+    },
+    {
+      "account_name": "Ostrevin Bio",
+      "status": "Prospect",
+      "yearly_revenue": 0,
+      "open_deal_revenue": 150000,
+      "lifetime_revenue": 0,
+      "owner": "Jonah Creel"
+    },
+    {
+      "account_name": "Veldrane Analytical",
+      "status": "Former customer",
+      "yearly_revenue": 0,
+      "open_deal_revenue": 0,
+      "lifetime_revenue": 210000,
+      "owner": "Sana Whitlow",
+      "note": "Contract ended 2026-08-31. No deal in progress."
+    }
+  ]
+}
