@@ -33,7 +33,7 @@ export type Ev = Base & (
 );
 export type Move = { t: number; agent: string } & (
   | { type: "start"; task: string }
-  | { type: "call"; tool: string; input: Record<string, unknown>; times?: number }
+  | { type: "call"; tool: string; input: Record<string, unknown> }
   | { type: "answer"; tool: string; ok: boolean; output: string }
   | { type: "stopped"; tool: string; guardrail: string; reason: string }
   | { type: "done"; ok: boolean; report: string }
@@ -41,6 +41,7 @@ export type Move = { t: number; agent: string } & (
 export interface Result { headline: string; items: Record<string, unknown>[]; actions: { title: string; to: string; text: string; status: string }[] }
 export interface Run { scenario: string; ask: string; version: number | string; result: Result; moves: Move[]; usd: number; seconds: number; checks: Check[] }
 export interface System {
+  startedAt?: string; clock?: number; tests?: number; // clock: how long a live order has run. tests: the final count, during a replay
   id: string; request: { id: string; team: string; customer: string; from: string; words: string }; outcome: string; usd: number; seconds: number;
   blueprint: Blueprint | null; knew: { skills: number; lessons: { from: string; lesson: string }[] }; lessons: string[]; events: Ev[]; base: string;
 }
@@ -65,8 +66,7 @@ export async function loadSystems() {
 }
 
 export const cents = (n: number) => "$" + n.toFixed(2);
-export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const clock = (s: number) => { const n = Math.round(s); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`; };
 export const isReleased = (s: System) => s.outcome === "released";
 
 /** The final version of each scenario's run. */
@@ -92,27 +92,8 @@ export function describe(b: Blueprint, id: string): { kind: Kind; name: string; 
   return find("agent", b.agents) ?? find("skill", b.skills) ?? find("connector", b.connectors) ?? find("guardrail", b.guardrails);
 }
 
-/** Agents often use one connector many times in a row. That becomes one move, with a count. */
-export function gather(moves: Move[]) {
-  const out: Move[] = [];
-  const open = new Map<string, Extract<Move, { type: "call" }>>();
-  for (const m of moves) {
-    if (m.type === "call") {
-      const key = `${m.agent} ${m.tool.split(".")[0]}`, known = open.get(key);
-      if (known) { known.times = (known.times ?? 1) + 1; continue; }
-      const first = { ...m };
-      open.set(key, first);
-      out.push(first);
-    } else if (m.type === "answer") {
-      if (!out.some((x) => x.type === "answer" && x.agent === m.agent && x.tool.split(".")[0] === m.tool.split(".")[0])) out.push(m);
-    } else {
-      // One stop per guardrail and agent says it all.
-      if (m.type === "stopped" && out.some((x) => x.type === "stopped" && x.agent === m.agent && x.guardrail === m.guardrail)) continue;
-      out.push(m);
-    }
-  }
-  return out;
-}
+/** Turns field names like customer_id into words. */
+export const words = (text: string) => text.replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (w) => w.replace(/_/g, " "));
 
 /** Puts a machine-written problem in plain words. The recording keeps the original. */
 export function plainProblem(text: string) {

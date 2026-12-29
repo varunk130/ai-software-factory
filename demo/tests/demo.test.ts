@@ -2,10 +2,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { buildState } from "../src/build-state";
-import { type Run, type System, finalRuns, gather, plainProblem, testTotal } from "../src/data";
-import { arrange } from "../src/Graph";
-import { runState } from "../src/run-state";
+import { type Run, type System, finalRuns, partCount, plainProblem, testTotal, words } from "../src/data";
+import { STATIONS, asOf, line, makes } from "../src/line";
+import { shifts } from "../src/pages/Order";
+import { shiftReport } from "../src/pages/Products";
 
 const pub = join(import.meta.dirname, "../public/systems");
 const ids = JSON.parse(readFileSync(join(pub, "index.json"), "utf8")) as string[];
@@ -15,34 +15,51 @@ test("there is something to show", () => expect(ids.length).toBeGreaterThan(0));
 
 describe.each(ids)("%s", (id) => {
   const s = read<System>(id, "record.json"), b = s.blueprint!;
-  test("ends released, with every part passed", () => {
-    const state = buildState(s.events);
+  const at = line(s), parts = [...b.agents, ...b.skills, ...b.connectors, ...b.guardrails].map((p) => p.id);
+  test("a released order passed every station, in order, with all time and money counted", () => {
     expect(s.outcome).toBe("released");
-    expect(state.phase).toBe(3);
-    expect(new Set(Object.values(state.status))).toEqual(new Set(["passed"]));
-    expect(state.usd).toBeCloseTo(s.usd, 1);
+    expect(STATIONS.map((x) => at[x.id].state)).toEqual(Array(6).fill("done"));
+    for (const [i, x] of STATIONS.slice(1).entries()) expect(at[x.id].from).toBeCloseTo(at[STATIONS[i].id].to);
+    expect(STATIONS.reduce((n, x) => n + at[x.id].usd, 0)).toBeCloseTo(s.usd, 1);
+    expect(at.ship.to).toBeCloseTo(s.seconds, -1);
     expect(testTotal(s)).toBeGreaterThan(20);
   });
-  test("every final run passed all its checks, and ends with the whole team done", () => {
+  test("the floor says what the recording says", () => {
+    const repairs = s.events.filter((e) => e.type === "repair").length, back = s.events.flatMap((e) => (e.type === "sent-back" ? [e.part] : []));
+    expect(at.plan.value).toBe(`${partCount(b)} parts`);
+    expect(at.build.value).toBe(`${partCount(b)} parts made`);
+    expect([at.plan.fixed, at.build.fixed, at.check.fixed]).toEqual([back.includes("blueprint"), back.some((p) => p !== "blueprint"), repairs > 0]);
+    const last = finalRuns(s).at(-1)!;
+    expect(at.ship.value).toBe(`${last.passed} of ${last.total}`);
+  });
+  test("the build chart has every part, inside the station's time", () => {
+    const all = makes(s), length = at.build.to - at.build.from;
+    expect(new Set(all.map((x) => x.id))).toEqual(new Set([...parts, "lead", "app"]));
+    for (const x of all) { expect(x.from).toBeGreaterThanOrEqual(0); expect(x.to).not.toBeNull(); expect(x.to!).toBeLessThanOrEqual(length + 0.5); expect(x.to!).toBeGreaterThanOrEqual(x.from); }
+  });
+  test("a replay only moves forward, and never shows a result early", () => {
+    let before = -1;
+    for (let t = 0; t <= s.events.at(-1)!.t; t += 5000) {
+      const then = line(asOf(s, t), t), now = STATIONS.findIndex((x) => then[x.id].state === "now");
+      if (now >= 0) { expect(now).toBeGreaterThanOrEqual(before); before = now; }
+      for (const x of STATIONS.slice(now + 1)) if (now >= 0) expect([then[x.id].state, then[x.id].value]).toEqual(["waiting", ""]);
+    }
+    expect(line(asOf(s, s.events.at(-1)!.t))).toEqual(at);
+  });
+  test("each agent waits for the ones it needs", () => {
+    const steps = shifts(b);
+    expect(steps.flat()).toHaveLength(b.agents.length);
+    for (const [i, group] of steps.entries()) for (const a of group) for (const need of a.after) expect(steps.findIndex((g) => g.some((x) => x.id === need))).toBeLessThan(i);
+  });
+  test("every final run passed all its checks, and reads as plain words", () => {
     const runs = finalRuns(s);
     expect(runs).toHaveLength(3);
     for (const r of runs) {
       const run = read<Run>(id, r.file);
       expect(run.checks.filter((c) => !c.ok)).toEqual([]);
-      const { status } = runState(b, gather(run.moves), true);
-      expect(status.lead).toBe("done");
-      expect(Object.keys(status).every((k) => ["lead", "app"].includes(k) || [...b.agents, ...b.connectors, ...b.guardrails].some((p) => p.id === k))).toBe(true);
-    }
-  });
-  test.each([[1100, 520], [820, 430], [343, 0]])("no cards overlap at %i wide", (w, h) => {
-    const { boxes, height } = arrange(b, w, h);
-    const all = [...boxes.values()];
-    for (const [i, x] of all.entries()) {
-      expect(x.x).toBeGreaterThanOrEqual(-0.5);
-      expect(x.y).toBeGreaterThanOrEqual(-0.5);
-      expect(x.x + x.w).toBeLessThanOrEqual(w + 0.5);
-      expect(x.y + x.h).toBeLessThanOrEqual(height + 0.5);
-      for (const y of all.slice(i + 1)) expect(`${x.id}/${y.id} ${x.x < y.x + y.w && y.x < x.x + x.w && x.y < y.y + y.h && y.y < x.y + x.h}`).toMatch(/false$/);
+      const report = shiftReport(run.moves, [...b.agents.map((a) => a.id), "lead"]).filter((x) => x.ran);
+      expect(report.length).toBeGreaterThan(1);
+      for (const x of report) for (const stop of x.stops) expect(words(stop.reason)).not.toMatch(/_/);
     }
   });
   test("problems read as plain words", () => {

@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { type Ev, type System, isReleased, loadSystem, loadSystems } from "./data";
 import { Icon } from "./Icon";
-import { Build } from "./pages/Build";
+import { Factory } from "./pages/Factory";
 import { Library } from "./pages/Library";
 import { Overview } from "./pages/Overview";
-import { Run } from "./pages/Run";
+import { Order } from "./pages/Order";
+import { Products } from "./pages/Products";
 
-const TABS = [["", "Overview"], ["build", "Build"], ["run", "Run"], ["library", "Library"]] as const;
+const TABS = [["", "Overview"], ["factory", "Factory"], ["products", "Products"], ["library", "Library"]] as const;
 const route = () => location.hash.replace(/^#\/?/, "").split("/");
 const stored = () => { try { return localStorage.getItem("theme"); } catch { return null; } };
 
 export function App() {
-  const [[page, id], go] = useState(route);
+  const [[page, id, station], go] = useState(route);
   const [systems, setSystems] = useState<System[]>();
   const [problem, setProblem] = useState(false);
   const [theme, setTheme] = useState(() => (stored() === "dark" ? "dark" : "light"));
@@ -41,21 +42,28 @@ export function App() {
       if (type === "finished") { source.close(); void loadSystem(build, "live").then(setLive, () => {}); }
     };
   };
+  const building = live?.outcome === "building";
+  useEffect(() => {
+    if (!building) return;
+    const tick = setInterval(() => setLive((s) => (s?.outcome === "building" ? { ...s, clock: Math.max(s.events.at(-1)?.t ?? 0, Date.now() - Date.parse(s.startedAt!)) } : s)), 1000);
+    return () => clearInterval(tick);
+  }, [building]);
   const flip = () => { const next = theme === "dark" ? "light" : "dark"; setTheme(next); try { localStorage.setItem("theme", next); } catch { /* the choice just isn't kept */ } };
   const tab = TABS.some(([t]) => t === page) ? page : "";
+  const orders = [...(live ? [live] : []), ...(systems ?? [])], order = orders.find((x) => x.id === id);
   return (
     <>
-      <header>
-        <a className="brand" href="#/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden><circle cx="6" cy="6" r="4" fill="var(--agent)" /><circle cx="20" cy="6" r="4" fill="var(--skill)" /><circle cx="6" cy="20" r="4" fill="var(--connector)" /><circle cx="20" cy="20" r="4" fill="var(--guardrail)" /><path d="M10 6h6M6 10v6M20 10v6M10 20h6" stroke="currentColor" strokeWidth="2" /></svg><span>AI Software Factory</span></a>
+      <header><div className="bar">
+        <a className="brand" href="#/"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden><rect width="24" height="24" rx="6" fill="var(--accent)" /><path d="M5 17V9.500l4.500 3V9.500l4.500 3V7h5v10z" fill="#fff" /></svg><span>AI Software Factory</span></a>
         <nav aria-label="Main">{TABS.map(([t, name]) => <a key={t} href={`#/${t}`} aria-current={tab === t ? "page" : undefined}>{name}</a>)}</nav>
         <button className="round" onClick={flip} aria-label={theme === "dark" ? "Use light colors" : "Use dark colors"}><Icon name={theme === "dark" ? "sun" : "moon"} /></button>
-      </header>
+      </div></header>
       <main>
         {problem && <p role="alert" className="empty">The systems couldn't be loaded. Reload the page.</p>}
         {systems?.length === 0 && <p className="empty">Nothing has been built yet.</p>}
-        {systems && systems.length > 0 && (tab === "build" ? <Build systems={systems} id={id} canBuild={canBuild} live={live} onLive={(b) => { follow(b); location.hash = `#/build/${b}`; }} /> : tab === "run" ? <Run systems={systems} id={id} live={live} /> : tab === "library" ? <Library systems={systems} tab={id} /> : <Overview systems={systems} />)}
+        {systems && systems.length > 0 && (tab === "factory" ? (order ? <Order s={order} station={station} /> : <Factory orders={orders} canBuild={canBuild} onNew={(b) => { follow(b); location.hash = `#/factory/${b}`; }} />) : tab === "products" ? <Products systems={orders} id={id} /> : tab === "library" ? <Library systems={systems} tab={id} /> : <Overview systems={systems} />)}
       </main>
-      <footer>Real builds, recorded. Companies and data are made up.</footer>
+      <footer>These are recordings of real builds. The companies and their data are made up.</footer>
     </>
   );
 }

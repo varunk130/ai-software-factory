@@ -3,7 +3,7 @@ import { type Kind, type System, useLoad } from "../data";
 import { Icon } from "../Icon";
 import { AppFrame, BuiltApp } from "../parts/AppFrame";
 import { Part } from "../parts/Part";
-import { Switch } from "../parts/Player";
+import { Switch } from "../parts/Switch";
 import { finalRuns, type Run } from "../data";
 
 type Tab = Kind | "plugin";
@@ -28,16 +28,17 @@ export function Library({ systems, tab = "agent" }: { systems: System[]; tab?: s
   const key = (x: { s: System; id: string }) => `${x.s.id}/${x.id}`;
   const picked = items.find((x) => key(x) === chosen[kind]) ?? (chosen[kind] === "tool-budget" ? undefined : items[0]);
   return (
-    <div className="library">
+    <>
+      <div className="title-row"><div><h1>Library</h1><p className="lead">Every part the factory has made. Later orders can reuse the skills.</p></div></div>
       <Switch label="Kind of part" options={TABS} value={kind} onChange={(t) => (location.hash = `#/library/${t}`)} />
         <div className={`shelf ${kind === "app" ? "apps" : ""}`}>
           <ul className="tiles">
             {items.map((x) => <li key={key(x)}><button className={`tile ${kind}`} aria-pressed={picked === x} onClick={() => choose({ ...chosen, [kind]: key(x) })}><Icon name={kind === "plugin" ? "down" : x.id === "lead" ? "lead" : kind as Kind} /><span><b>{x.name}</b><small>{x.does}</small></span>{(x.uses ?? 1) > 1 && <em>Used in {x.uses}</em>}</button></li>)}
             {kind === "app" && <li><button className="tile app" aria-pressed={!picked} onClick={() => choose({ ...chosen, app: "tool-budget" })}><Icon name="app" /><span><b>Tool Budget</b><small>Tracks what teams spend on AI</small></span></button></li>}
           </ul>
-          <div className="shown">{kind === "app" ? (picked ? <SystemApp key={picked.s.id} s={picked.s} /> : <BuiltApp folder="apps/tool-budget" title="Tool Budget" />) : picked && (kind === "plugin" ? <Plugin s={picked.s} /> : <Part s={picked.s} id={picked.id} kind={kind} blueprint={picked.s.blueprint!} />)}</div>
+          <div className="shown card">{kind === "app" ? (picked ? <SystemApp key={picked.s.id} s={picked.s} /> : <BuiltApp folder="apps/tool-budget" title="Tool Budget" />) : picked && (kind === "plugin" ? <Plugin s={picked.s} /> : <Part s={picked.s} id={picked.id} kind={kind} blueprint={picked.s.blueprint!} />)}</div>
         </div>
-    </div>
+    </>
   );
 }
 

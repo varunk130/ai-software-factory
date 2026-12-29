@@ -4,8 +4,8 @@ import { bundleProduct } from "./bundle";
 
 const POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'";
 const LOOK = {
-  dark: "--page:#1d1929;--card:#272238;--ink:#f4f1fb;--soft:#b3abca;--line:#3a3350;--accent:#a996ff;--accent-ink:#17131f;--good:#5fd0a5;--warn:#f0b04a;--bad:#ff7f9a",
-  light: "--page:#ffffff;--card:#f6f4fb;--ink:#1b1628;--soft:#5d5675;--line:#e1dcee;--accent:#6a4be8;--accent-ink:#ffffff;--good:#0b7a55;--warn:#8f5a00;--bad:#c02a50",
+  dark: "--page:#151920;--card:#1c222b;--ink:#eceff4;--soft:#a0a9b6;--line:#2b323d;--accent:#8fabff;--accent-ink:#0e1116;--good:#5ccf9b;--warn:#e9b45a;--bad:#ff8e84",
+  light: "--page:#ffffff;--card:#f7f8fa;--ink:#14181f;--soft:#56606e;--line:#e2e5ea;--accent:#2347c5;--accent-ink:#ffffff;--good:#0c7148;--warn:#8a5300;--bad:#b3261e",
 };
 const safe = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
 const RUN = `
