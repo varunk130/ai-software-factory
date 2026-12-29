@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { type System, cents, clock, finalRuns, gather, partCount, testTotal, useLoad, type Run } from "../data";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type System, cents, finalRuns, gather, partCount, testTotal, useLoad, type Run } from "../data";
 import { buildState } from "../build-state";
 import { runState } from "../run-state";
 import { Graph } from "../Graph";
@@ -45,7 +45,40 @@ function Hero({ systems }: { systems: System[] }) {
   );
 }
 
-const Waffle = ({ n, label }: { n: number; label: string }) => <div className="waffle" role="img" aria-label={label}>{Array.from({ length: 100 }, (_, i) => <i key={i} className={i < n ? "on" : ""} style={{ transitionDelay: `${i * 6}ms` }} />)}</div>;
+/** Every market figure was published in 2026. The README lists who was asked. */
+const SOURCES = {
+  zapier: "https://zapier.com/blog/ai-agents-survey/",
+  databricks: "https://www.databricks.com/resources/ebook/state-of-ai-agents",
+  databricksTests: "https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more",
+  langchain: "https://langchain.com/state-of-agent-engineering",
+  deloitte: "https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success",
+  gartner: "https://softwarestrategiesblog.com/2026/12/07/roundup-agentic-ai-forecasts-market-estimates-2027/",
+};
+const Source = ({ of, children }: { of: keyof typeof SOURCES; children: string }) => <small className="source"><a href={SOURCES[of]} target="_blank" rel="noreferrer">{children}</a></small>;
+
+const Waffle = ({ n }: { n: number }) => <div className="waffle" aria-hidden>{Array.from({ length: 100 }, (_, i) => <i key={i} className={i < n ? "on" : ""} />)}</div>;
+
+/** Two columns, before and after, drawn to the same scale. */
+function Rise({ kind, from, to, says, source }: { kind: string; from: [string, number, string]; to: [string, number, string]; says: string; source: ReactNode }) {
+  const top = Math.max(from[1], to[1]);
+  return (
+    <figure className={`rise ${kind}`}>
+      <div className="columns" role="img" aria-label={`${from[0]}: ${from[2]}. ${to[0]}: ${to[2]}.`}>
+        {[from, to].map(([when, n, label], i) => <div key={when} className={i ? "now" : ""}><b>{label}</b><i style={{ height: `calc((100% - 60px) * ${(n / top).toFixed(4)})` }} /><span>{when}</span></div>)}
+      </div>
+      <figcaption>{says}{source}</figcaption>
+    </figure>
+  );
+}
+
+function Problem({ n, says, source, kind, answer, proof }: { n: number; says: string; source: ReactNode; kind: "guardrail" | "check" | "agent"; answer: string; proof: string }) {
+  return (
+    <li>
+      <div className="trouble"><Waffle n={n} /><p><b>{n}%</b> {says}</p>{source}</div>
+      <div className="solved"><Icon name={kind} size={20} /><p>{answer}</p><strong>{proof}</strong></div>
+    </li>
+  );
+}
 
 function Example({ s }: { s: System }) {
   const first = finalRuns(s)[0];
@@ -65,23 +98,51 @@ function Example({ s }: { s: System }) {
 
 export function Overview({ systems }: { systems: System[] }) {
   const tests = systems.reduce((n, s) => n + testTotal(s), 0), parts = systems.reduce((n, s) => n + partCount(s.blueprint!), 0);
+  const guardrails = systems.reduce((n, s) => n + s.blueprint!.guardrails.length, 0);
   const time = systems.reduce((n, s) => n + s.seconds, 0) / systems.length, usd = systems.reduce((n, s) => n + s.usd, 0) / systems.length;
   return (
     <>
       <section className="hero">
         <div className="hero-text">
           <h1><span>Describe the work.</span> <span>Get an AI team.</span></h1>
-          <p>This factory designs, builds and tests the whole system.</p>
+          <p>A software factory that designs, builds and tests teams of AI agents.</p>
           <div className="buttons"><a className="button" href="#/build"><Icon name="play" size={16} />Watch a build</a><a className="button quiet" href="#/run">See a team work</a></div>
         </div>
-        <Hero systems={systems} />
+        <div className="short"><h2>TLDR</h2><dl>
+          <div><dt>Problem</dt><dd>Companies are running AI agents they don't fully trust.</dd></div>
+          <div><dt>Why now</dt><dd>Agents are live in 71% of large US companies, up from 40% last year.</dd></div>
+          <div><dt>Opportunity</dt><dd>Business spending on agent software is forecast at $383 billion in 2027.</dd></div>
+          <div><dt>Solution</dt><dd>A factory that builds the whole team and ships only what passes hidden tests.</dd></div>
+          <div><dt>Status</dt><dd>{systems.length} teams built and tested. No company uses it yet.</dd></div>
+        </dl></div>
       </section>
-      <section className="why" aria-label="Why this matters">
-        <article><h2>The problem</h2><div className="pair"><figure><Waffle n={71} label="71 of 100" /><figcaption><b>71%</b> of large companies run AI agents</figcaption></figure><figure className="low"><Waffle n={12} label="12 of 100" /><figcaption><b>12%</b> of teams are very sure they'd spot one getting worse</figcaption></figure></div><small className="source"><a href="https://zapier.com/blog/ai-agents-survey/">Zapier, Sept 2026</a> and <a href="https://langchain.com/state-of-agent-engineering">LangChain, Dec 2026</a></small></article>
-        <article><h2>The opportunity</h2><div className="bars" role="img" aria-label="Companies that test their AI get nearly 6 times more of it live"><div><i style={{ height: "16.7%" }} /><span>No test tools</span></div><div className="big"><i style={{ height: "100%" }} /><span>Test tools</span></div><p><b>Nearly 6×</b> more AI goes live where it gets tested</p></div><small className="source"><a href="https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more">Databricks, Jan 2026</a>, its own customers</small></article>
-        <article><h2>The answer</h2><dl className="answer"><div><dt>systems built</dt><dd>{systems.length}</dd></div><div><dt>working parts</dt><dd>{parts}</dd></div><div><dt>tests passed</dt><dd>{tests}</dd></div><div><dt>average build</dt><dd>{clock(time)}</dd></div></dl><small className="source">Average model cost {cents(usd)} at list price.</small></article>
+
+      <div className="market">
+        <section className="card"><h2>The trends</h2>
+          <div className="rises">
+            <Rise kind="agent" from={["2025", 40, "40%"]} to={["2026", 71, "71%"]} says="Large US companies with agents live" source={<Source of="zapier">Zapier, Sept 2026</Source>} />
+            <Rise kind="connector" from={["Start", 100, "1×"]} to={["Month 4", 427, "4.3×"]} says="Use of agents that work in teams" source={<Source of="databricks">Databricks customers, Jan 2026</Source>} />
+            <Rise kind="guardrail" from={["2025", 16, "16%"]} to={["2026", 33, "33%"]} says="Teams that call security their top blocker" source={<Source of="langchain">LangChain, Dec 2026</Source>} />
+          </div>
+        </section>
+        <section className="card"><h2>The opportunity</h2>
+          <div className="rises">
+            <Rise kind="skill" from={["2027", 382.7, "$383B"]} to={["2030", 1077.6, "$1.08T"]} says="Forecast business spending on agents, mostly built into other software" source={<Source of="gartner">Gartner, Oct 2026, reported by Software Strategies</Source>} />
+            <figure className="six"><b>Nearly 6×</b><figcaption>more AI goes live at companies that test it<Source of="databricksTests">Databricks customers, Jan 2026</Source></figcaption></figure>
+          </div>
+        </section>
+      </div>
+
+      <section className="card problems"><h2>The problems it solves</h2>
+        <ul>
+          <Problem n={70} says="of leaders testing agents don't feel they can trust and govern them" source={<Source of="deloitte">Deloitte, Aug 2026</Source>} kind="guardrail" answer="A guardrail checks every action that changes something." proof={`${guardrails} guardrails built`} />
+          <Problem n={12} says="of teams are very sure they'd notice an agent getting worse" source={<Source of="langchain">LangChain, Dec 2026</Source>} kind="check" answer="Every team comes with tests you can run again." proof={`${tests} tests passed`} />
+          <Problem n={5} says="of companies call their processes highly prepared for agents" source={<Source of="deloitte">Deloitte, Aug 2026</Source>} kind="agent" answer="Start from a few plain sentences. The factory designs the rest." proof={`About ${Math.round(time / 60)} minutes to build`} />
+        </ul>
       </section>
-      <section className="examples"><h2>Built by the factory</h2><div className="example-row">{systems.map((s) => <Example key={s.id} s={s} />)}</div></section>
+
+      <section className="examples"><h2>Watch it build</h2><Hero systems={systems} /></section>
+      <section className="examples"><h2>Built by the factory</h2><div className="example-row">{systems.map((s) => <Example key={s.id} s={s} />)}</div><p className="soft made">{parts} working parts in all. Average model cost {cents(usd)} a team, at list price.</p></section>
     </>
   );
 }
