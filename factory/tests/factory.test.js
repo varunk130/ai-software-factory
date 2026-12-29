@@ -163,3 +163,32 @@ test("the page can start one build at a time, and other sites can't start any", 
     server.closeAllConnections();
   }
 });
+
+test("a live order says when it began, and what the factory already knew once it has a plan", async () => {
+  const port = 4398, knew = { skills: 6, lessons: [{ from: "earlier", lesson: "Copy values exactly." }] };
+  let go;
+  const build = async (r, { outDir, emit }) => {
+    await new Promise((ready) => (go = ready));
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, "record.json"), JSON.stringify({ knew }));
+    emit({ t: 5, type: "blueprint", blueprint: blueprint() });
+    throw new Error("Ran out of time");
+  };
+  const server = createFactory({ port, liveDir: box(), build });
+  await new Promise((r) => server.listen(port, "127.0.0.1", r));
+  try {
+    const { id } = await (await fetch(`http://127.0.0.1:${port}/api/builds`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: "Check supplier invoices against orders every Friday." }) })).json();
+    const stream = (await fetch(`http://127.0.0.1:${port}/api/builds/${id}/events`)).text();
+    await new Promise((r) => setTimeout(r, 50));
+    go();
+    const [first, plan, end] = (await stream).trim().split("\n\n").map((m) => JSON.parse(m.slice(6)));
+    assert.ok(Math.abs(Date.now() - Date.parse(first.system.startedAt)) < 5000);
+    assert.deepEqual(plan.system.knew, knew);
+    assert.equal(plan.system.events.at(-1).type, "blueprint");
+    assert.equal(end.event.reason, "Ran out of time");
+    assert.ok(end.event.t >= 50);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});

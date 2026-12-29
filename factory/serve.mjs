@@ -19,8 +19,8 @@ export function createFactory({ port = 4310, build = buildSystem, site = join(ro
 
   function start(words) {
     const id = "yours-" + Date.now().toString(36);
-    const request = { id, team: "Yours", customer: "You", from: "Your request", words };
-    const job = { system: { id, request, outcome: "building", usd: 0, seconds: 0, blueprint: null, knew: { skills: 0, lessons: [] }, lessons: [], events: [] }, listeners: new Set() };
+    const request = { id, team: "Your order", customer: "", from: "You", words };
+    const began = Date.now(), job = { system: { id, request, startedAt: new Date(began).toISOString(), outcome: "building", usd: 0, seconds: 0, blueprint: null, knew: { skills: 0, lessons: [] }, lessons: [], events: [] }, listeners: new Set() };
     jobs.set(id, job);
     const outDir = join(liveDir, id);
     const emit = (event) => {
@@ -29,10 +29,13 @@ export function createFactory({ port = 4310, build = buildSystem, site = join(ro
       if (event.type === "finished") job.system.outcome = event.outcome;
       // Runs and files have to be ready before the page asks for them.
       if (["run", "finished"].includes(event.type) && existsSync(join(outDir, "record.json"))) exportSystem(outDir, web, id);
-      for (const l of job.listeners) l.write(`data: ${JSON.stringify({ event })}\n\n`);
+      // What the factory already knew is in the saved record by the time the plan is ready.
+      const plan = event.type === "blueprint" && existsSync(join(outDir, "record.json"));
+      if (plan) job.system.knew = JSON.parse(readFileSync(join(outDir, "record.json"), "utf8")).knew;
+      for (const l of job.listeners) l.write(`data: ${JSON.stringify(plan ? { system: job.system } : { event })}\n\n`);
       if (event.type === "finished") job.listeners.forEach((l) => l.end());
     };
-    build(request, { outDir, emit }).catch((e) => job.system.outcome === "building" && emit({ t: 0, type: "finished", outcome: "stopped", reason: e.message }));
+    build(request, { outDir, emit }).catch((e) => job.system.outcome === "building" && emit({ t: Date.now() - began, type: "finished", outcome: "stopped", reason: e.message }));
     return id;
   }
 
