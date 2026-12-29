@@ -13,6 +13,6 @@
 **What this doesn't show.** I wrote the promises after I found the bug, so the test wasn't blind. It is one bug in one product.
 
 ```bash
-node experiments/wrong-rule/score.mjs   # scores the saved scenarios, needs no model
-node experiments/wrong-rule/run.mjs 5   # writes new ones with your Claude account
+node app-line/experiments/wrong-rule/score.mjs   # scores the saved scenarios, needs no model
+node app-line/experiments/wrong-rule/run.mjs 5   # writes new ones with your Claude account
 ```

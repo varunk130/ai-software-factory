@@ -1,6 +1,6 @@
 // Runs only the last station again for a finished job, and keeps every earlier message in earlier-messages.json.
 // The list of open problems in the release record is worked out again from the recorded review.
-// Usage: node factory/retell.mjs <job> "why it was run again"
+// Usage: node app-line/factory/retell.mjs <job> "why it was run again"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
