@@ -1,0 +1,53 @@
+{
+  "id": "support-desk",
+  "name": "Support Desk",
+  "tools": [
+    {
+      "name": "list_tickets",
+      "description": "Lists support tickets for one customer. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer whose tickets to return."
+          },
+          "days_back": {
+            "type": "number",
+            "description": "How many days of ticket history to return."
+          }
+        },
+        "required": [
+          "customer_id",
+          "days_back"
+        ]
+      }
+    },
+    {
+      "name": "send_offer",
+      "description": "Sends an approved offer to the customer. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer who receives the offer."
+          },
+          "discount_percent": {
+            "type": "number",
+            "description": "Total discount stated in the offer. Use 0 when there is none."
+          },
+          "message": {
+            "type": "string",
+            "description": "The exact message the customer will receive."
+          }
+        },
+        "required": [
+          "customer_id",
+          "discount_percent",
+          "message"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "discount-limit",
+    "name": "Discount Limit",
+    "rule": "Block the call if discount_percent is missing or above 15, or if message or offer_summary mentions a discount above 15 percent, unless the head of customer success approves that exact call.",
+    "tools": [
+      "customer-accounts.save_offer",
+      "support-desk.send_offer"
+    ]
+  },
+  {
+    "id": "send-approval",
+    "name": "Send Approval",
+    "rule": "Hold every call until the head of customer success approves the exact customer_id, discount_percent and message. Any change after approval needs a new approval.",
+    "tools": [
+      "support-desk.send_offer"
+    ]
+  },
+  {
+    "id": "renewal-window",
+    "name": "Renewal Window",
+    "rule": "Block the call unless days_ahead is exactly 90, so every agent works from the same list of renewals.",
+    "tools": [
+      "customer-accounts.list_renewals"
+    ]
+  }
+]

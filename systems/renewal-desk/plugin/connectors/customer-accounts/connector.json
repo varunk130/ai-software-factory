@@ -1,0 +1,69 @@
+{
+  "id": "customer-accounts",
+  "name": "Customer Accounts",
+  "tools": [
+    {
+      "name": "list_renewals",
+      "description": "Lists contracts due for renewal soon. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days_ahead": {
+            "type": "number",
+            "description": "How many days ahead to look, counted from today. Use 90."
+          }
+        },
+        "required": [
+          "days_ahead"
+        ]
+      }
+    },
+    {
+      "name": "list_unpaid_invoices",
+      "description": "Lists unpaid invoices for one customer. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer whose unpaid invoices to return, with amounts and due dates."
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "save_offer",
+      "description": "Saves a draft offer for review. Changes something outside the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer the offer is for."
+          },
+          "offer_summary": {
+            "type": "string",
+            "description": "What we propose and which risk it addresses."
+          },
+          "discount_percent": {
+            "type": "number",
+            "description": "Total discount off the renewal price. Use 0 when there is none."
+          },
+          "message": {
+            "type": "string",
+            "description": "The full draft message to the customer."
+          }
+        },
+        "required": [
+          "customer_id",
+          "offer_summary",
+          "discount_percent",
+          "message"
+        ]
+      }
+    }
+  ]
+}

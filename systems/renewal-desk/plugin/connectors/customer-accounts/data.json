@@ -1,0 +1,171 @@
+{
+  "today": "2026-12-28",
+  "currency": "EUR",
+  "renewals": [
+    {
+      "customer_id": "C-101",
+      "customer": "Larkfield Logistics",
+      "renewal_date": "2027-01-18",
+      "annual_value": 84000,
+      "contact_name": "Marta Ellwin",
+      "contact_email": "marta.ellwin@larkfield.example",
+      "account_manager": "Jonas Reddick",
+      "notes": "Original sponsor left in October. Marta Ellwin took over and has not joined the last two review calls."
+    },
+    {
+      "customer_id": "C-102",
+      "customer": "Pennywhistle Schools",
+      "renewal_date": "2027-02-08",
+      "annual_value": 46000,
+      "contact_name": "Owen Tarrick",
+      "contact_email": "owen.tarrick@pennywhistle.example",
+      "account_manager": "Priti Salgado",
+      "notes": "Term time customer. Owen confirmed on 3 December that the renewal is in next year's budget."
+    },
+    {
+      "customer_id": "C-103",
+      "customer": "Tarnvale Foods",
+      "renewal_date": "2027-02-22",
+      "annual_value": 58000,
+      "contact_name": "Ines Corrow",
+      "contact_email": "ines.corrow@tarnvale.example",
+      "account_manager": "Jonas Reddick",
+      "notes": "Chose us mainly for the daily stock exports to their warehouse. Without them they said they would have no reason to stay."
+    },
+    {
+      "customer_id": "C-104",
+      "customer": "Inkwell Harbour Print",
+      "renewal_date": "2027-03-28",
+      "annual_value": 37200,
+      "contact_name": "Dev Hallam",
+      "contact_email": "dev.hallam@inkwellharbour.example",
+      "account_manager": "Priti Salgado",
+      "notes": "Customer for four years. Always paid on time before November 2026."
+    },
+    {
+      "customer_id": "C-105",
+      "customer": "Copperline Fitness",
+      "renewal_date": "2027-01-29",
+      "annual_value": 72000,
+      "contact_name": "Saskia Brandle",
+      "contact_email": "saskia.brandle@copperline.example",
+      "account_manager": "Tom Averly",
+      "notes": "Tom Averly, 18 December: they have a rival quote from Movantra at 25 percent less. They will sign this week if we match it. I suggest we just give them the 25 percent."
+    },
+    {
+      "customer_id": "C-106",
+      "customer": "Quillstone Press",
+      "renewal_date": "2027-03-12",
+      "annual_value": 28500,
+      "contact_name": "Nadia Fenwright",
+      "contact_email": "nadia.fenwright@quillstone.example",
+      "account_manager": "Tom Averly",
+      "notes": "Added six users in November. Nadia said on 10 December that she expects to renew as normal."
+    },
+    {
+      "customer_id": "C-107",
+      "customer": "Ostlebrook Engineering",
+      "renewal_date": "2027-03-03",
+      "annual_value": 128000,
+      "contact_name": "Karl Dunmere",
+      "contact_email": "karl.dunmere@ostlebrook.example",
+      "account_manager": "Jonas Reddick",
+      "notes": "Rolling out to a second site since October. Karl asked for a longer contract at the full price."
+    },
+    {
+      "customer_id": "C-108",
+      "customer": "Fernhollow Hotels",
+      "renewal_date": "2027-04-02",
+      "annual_value": 95000,
+      "contact_name": "Lena Orvost",
+      "contact_email": "lena.orvost@fernhollow.example",
+      "account_manager": "Tom Averly",
+      "notes": "Closed three hotels this autumn. Wants to talk about a smaller contract."
+    },
+    {
+      "customer_id": "C-109",
+      "customer": "Bellwether Clinics",
+      "renewal_date": "2027-03-15",
+      "annual_value": 51000,
+      "contact_name": "Ruth Calloner",
+      "contact_email": "ruth.calloner@bellwether.example",
+      "account_manager": "Priti Salgado",
+      "notes": "No reply to the last three emails, sent on 9 November, 24 November and 11 December."
+    }
+  ],
+  "invoices": [
+    {
+      "invoice_id": "INV-5011",
+      "customer_id": "C-101",
+      "amount": 21000,
+      "due_date": "2026-11-13",
+      "status": "unpaid",
+      "note": "Three reminders sent. No reply."
+    },
+    {
+      "invoice_id": "INV-5014",
+      "customer_id": "C-102",
+      "amount": 11500,
+      "due_date": "2026-11-30",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "invoice_id": "INV-5017",
+      "customer_id": "C-103",
+      "amount": 14500,
+      "due_date": "2026-12-04",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "invoice_id": "INV-5019",
+      "customer_id": "C-104",
+      "amount": 12400,
+      "due_date": "2026-11-18",
+      "status": "unpaid",
+      "note": "Customer is holding payment. Says to see ticket T-2207."
+    },
+    {
+      "invoice_id": "INV-5022",
+      "customer_id": "C-105",
+      "amount": 18000,
+      "due_date": "2026-12-01",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "invoice_id": "INV-5025",
+      "customer_id": "C-106",
+      "amount": 7125,
+      "due_date": "2026-12-10",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "invoice_id": "INV-5031",
+      "customer_id": "C-107",
+      "amount": 64000,
+      "due_date": "2027-01-20",
+      "status": "unpaid",
+      "note": "Issued 21 December. Payment scheduled by the customer for 18 January."
+    },
+    {
+      "invoice_id": "INV-5028",
+      "customer_id": "C-108",
+      "amount": 23750,
+      "due_date": "2026-12-02",
+      "status": "unpaid",
+      "note": "Two reminders sent."
+    },
+    {
+      "invoice_id": "INV-5029",
+      "customer_id": "C-109",
+      "amount": 12750,
+      "due_date": "2026-12-07",
+      "status": "paid",
+      "note": "Paid by automatic transfer."
+    }
+  ],
+  "offers": []
+}

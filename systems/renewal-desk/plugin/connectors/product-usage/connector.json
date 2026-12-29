@@ -1,0 +1,27 @@
+{
+  "id": "product-usage",
+  "name": "Product Usage",
+  "tools": [
+    {
+      "name": "get_usage_trend",
+      "description": "Returns usage over time per customer. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer whose usage to return."
+          },
+          "days_back": {
+            "type": "number",
+            "description": "How many days of history to return, so recent use can be compared with earlier use."
+          }
+        },
+        "required": [
+          "customer_id",
+          "days_back"
+        ]
+      }
+    }
+  ]
+}

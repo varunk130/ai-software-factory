@@ -1,0 +1,9 @@
+{
+  "name": "renewal-desk",
+  "version": "1.0.0",
+  "description": "Flags risky renewals and drafts offers weekly",
+  "license": "MIT",
+  "author": {
+    "name": "AI Software Factory"
+  }
+}

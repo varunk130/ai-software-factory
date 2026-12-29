@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "customer-accounts": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "customer-accounts"
+      ]
+    },
+    "product-usage": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "product-usage"
+      ]
+    },
+    "support-desk": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/kit/connector.mjs",
+        "support-desk"
+      ]
+    }
+  }
+}
