@@ -3,5 +3,5 @@ dist
 .work
 .DS_Store
 live-runs
-demo/public/runs
-demo/public/builds
+demo/public/apps
+demo/public/systems

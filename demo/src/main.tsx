@@ -1,8 +1,6 @@
-import "@fontsource-variable/archivo/standard.css";
-import "@fontsource-variable/jetbrains-mono";
-import "./styles.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { Safety } from "./parts/Safety";
-
-createRoot(document.getElementById("root")!).render(<Safety><App /></Safety>);
+import "./styles.css";
+createRoot(document.getElementById("root")!).render(<App />);
