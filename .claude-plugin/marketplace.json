@@ -1,5 +1,23 @@
 {
   "name": "ai-software-factory",
-  "owner": { "name": "varunk130" },
-  "plugins": [{ "name": "ai-software-factory", "source": "./", "description": "Skills for building software with agents and proving that it works" }]
+  "owner": {
+    "name": "varunk130"
+  },
+  "plugins": [
+    {
+      "name": "renewal-desk",
+      "source": "./systems/renewal-desk/plugin",
+      "description": "Renewal Risk Review: flags risky renewals and drafts offers weekly"
+    },
+    {
+      "name": "launch-crew",
+      "source": "./systems/launch-crew/plugin",
+      "description": "Product Priorities: picks and presents what to build next"
+    },
+    {
+      "name": "partner-desk",
+      "source": "./systems/partner-desk/plugin",
+      "description": "Partner Application Desk: reviews seller applications and drafts replies"
+    }
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "name": "ai-software-factory",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Turns an idea or a customer request into tested, working software. Agents do the work, people approve it, and code enforces the order.",
+  "description": "Describe a piece of business work. Get a tested team of AI agents, packed as a Claude Code plugin.",
   "engines": {
     "node": ">=24.2"
   },
@@ -13,7 +13,7 @@
     "start": "npm run build && node factory/serve.mjs",
     "dev": "npm --prefix demo run dev",
     "factory": "node factory/cli.mjs",
-    "verify": "node factory/verify.mjs",
-    "test": "node --test factory/tests/*.test.js && npm --prefix demo test"
+    "verify": "node factory/verify.mjs && node app-line/factory/verify.mjs",
+    "test": "node --test factory/tests/*.test.js app-line/factory/tests/*.test.js && npm --prefix demo test"
   }
 }
