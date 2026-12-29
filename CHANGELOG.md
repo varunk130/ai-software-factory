@@ -5,9 +5,9 @@
 - The factory now builds whole agent teams: agents, skills, connectors, guardrails and an app, packed as a Claude Code plugin.
 - Hidden tests come first. Two practice jobs allow repairs, and a final exam the fixer never sees decides what ships.
 - Skills and lessons carry over to later builds.
-- Three recorded systems: renewals, product priorities and partner applications.
+- Four recorded systems: renewals, product priorities, partner applications and invoice checks.
 - Live building from the browser on a Mac.
-- A new demo with four pages.
+- A new demo. Its factory floor follows every order through six stations, and can replay them side by side.
 - The first version, which builds a single web app, moved to `app-line`.
 
 ## 1.0.0, December 28, 2026

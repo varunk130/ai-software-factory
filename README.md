@@ -6,7 +6,7 @@ Describe a piece of business work in a few sentences. The factory designs a team
 
 **[Open the demo](https://varunk130.github.io/ai-software-factory/)**. It needs no account and no key.
 
-![The overview page: a short summary, the trends and the opportunity](docs/overview.jpg)
+![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)
 
 ## The short version
 
@@ -16,7 +16,7 @@ Describe a piece of business work in a few sentences. The factory designs a team
 | **Why now** | Agents are live in 71% of large US companies, up from 40% in 2025 ([Zapier, September 2026](https://zapier.com/blog/ai-agents-survey/), 513 managers and executives). |
 | **Opportunity** | Business spending on agent software is forecast at $383 billion in 2027 and $1.08 trillion in 2030. Nearly all of it is agents built into other software (Gartner, October 2026, [reported by Software Strategies](https://softwarestrategiesblog.com/2026/12/07/roundup-agentic-ai-forecasts-market-estimates-2027/); I haven't seen the original report). |
 | **Answer** | Write the tests before the agents, and ship only what passes a final exam the builders never see. |
-| **Status** | Working. The demo shows 3 recorded systems, and live building runs on your own Mac. No company uses it yet. |
+| **Status** | Working. The demo shows 4 recorded systems, and live building runs on your own Mac. No company uses it yet. |
 
 ## The trends
 
@@ -41,10 +41,11 @@ Describe a piece of business work in a few sentences. The factory designs a team
 | [Renewal Risk Review](systems/renewal-desk) | Go-to-market | 6 agents, 3 skills, 3 connectors, 3 guardrails | 10 of 12 | 1 | 6 of 6 | 14 min 44 s | $4.03 |
 | [Product Priorities](systems/launch-crew) | Product | 7 agents, 4 skills, 3 connectors, 3 guardrails | 11 of 12 | 1 | 6 of 6 | 10 min 3 s | $3.48 |
 | [Partner Application Desk](systems/partner-desk) | Partnerships | 6 agents, 4 skills, 3 connectors, 3 guardrails | 7 of 12 | 1 | 6 of 6 | 15 min 50 s | $5.48 |
+| [Invoice Check](systems/invoice-check) | Finance | 7 agents, 3 skills, 3 connectors, 2 guardrails | 11 of 11 | 0 | 6 of 6 | 7 min 22 s | $1.94 |
 
-These are recordings from December 28, 2026. The companies and their data are made up. Every team failed part of its first practice, was repaired once and then passed.
+These are recordings from December 28, 2026. The companies and their data are made up. Three of the four teams failed part of their first practice, were repaired once and then passed.
 
-I also started one build live from the browser, to check supplier invoices. It passed everything first time in 7 min 22 s, for $1.94 ([recording](earlier/live-invoice-check)).
+Invoice Check was a live order typed into the demo, and the only one to pass first time. It was also the last one built, so it started with skills and lessons from the others. One build can't show that this is why. I renamed its folder and filled in its team name after the build.
 
 ## What comes out
 
@@ -60,12 +61,14 @@ Every build is a [plugin](https://code.claude.com/docs/en/plugins) with five kin
 
 ## How it builds
 
-1. **Plan.** An architect turns the request into a blueprint. Code sends it back if a part is missing or an action has no guardrail.
-2. **Test first.** A tester invents the company data, plants traps in it and writes the tests. The makers never see them.
-3. **Build.** Each part has its own maker, and they all work at the same time.
-4. **Try it.** Code tests every connector, guardrail and app. Then the whole team does two practice jobs.
-5. **Repair.** A fixer traces a failure to the part that caused it. It gets two tries and leaves a lesson for later builds.
-6. **Final exam.** A third job that the fixer has never seen decides whether the system ships.
+The demo's Factory page shows every order at these six stations.
+
+1. **Order.** Someone describes the work in plain words.
+2. **Plan.** An architect turns the request into a blueprint. Code sends it back if a part is missing or an action has no guardrail.
+3. **Tests.** A tester invents the company data, plants traps in it and writes the tests. The makers never see them.
+4. **Build.** Each part has its own maker, and they all work at the same time. Code tests every connector, guardrail and app.
+5. **Check.** The whole team does two practice jobs. A fixer traces a failure to the part that caused it. It gets two tries and leaves a lesson for later builds.
+6. **Ship.** A third job that the fixer has never seen, the final exam, decides whether the system ships.
 
 ### Ideas I borrowed
 
@@ -88,7 +91,7 @@ npm install
 npm start
 ```
 
-Open the address it prints and choose **Build your own**. The recorded builds took 10 to 16 minutes. A build stops once its model use passes $12 at list price.
+Open the address it prints and choose **Factory**, then **New order**. The recorded builds took 7 to 16 minutes. A build stops once its model use passes $12 at list price.
 
 | Command | What it does |
 |---|---|
@@ -106,7 +109,7 @@ To use a finished team in Claude Code:
 
 ## What went wrong
 
-- **Every team failed part of its first practice.** The renewals team read "no unpaid invoices" as a failed lookup and marked healthy customers as risky. One repair fixed it. The lesson, that a clear "none found" is a result, was given to later builds.
+- **Three of four teams failed part of their first practice.** The renewals team read "no unpaid invoices" as a failed lookup and marked healthy customers as risky. One repair fixed it. The lesson, that a clear "none found" is a result, was given to later builds.
 - **A guardrail was too strict.** In the [first launch build](earlier/launch-crew-1), a rule against promising dates stopped a product brief because it quoted the date of an old support ticket. The team held the brief for a person and didn't try to get around the rule.
 - **The first results were too long to read.** I limited each field to 20 words and rebuilt the launch team. The earlier build is still here.
 - **One of my own checks was wrong.** It read text as the number zero, so "at most 15" could pass with no number at all. A test now covers it.
@@ -128,7 +131,7 @@ To use a finished team in Claude Code:
 |---|---|
 | [factory](factory) | The factory: makers, tests, repair loop, live server |
 | [systems](systems) | The finished systems with every event, test and run |
-| [earlier](earlier) | The first launch build, which I replaced, and the live test build |
+| [earlier](earlier) | The first launch build, which I replaced |
 | [app-line](app-line) | The first version of this factory, which builds a single web app. It made the Tool Budget app in the demo |
 | [demo](demo) | The website |
 
