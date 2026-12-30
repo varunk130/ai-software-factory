@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { type Run, type System, finalRuns, partCount, plainProblem, testTotal, words } from "../src/data";
 import { STATIONS, asOf, line, makes } from "../src/line";
+import { lay } from "../src/parts/Ribbons";
 import { shifts } from "../src/pages/Order";
 import { shiftReport } from "../src/pages/Products";
 
@@ -77,4 +78,16 @@ describe.each(ids)("%s", (id) => {
       expect((text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []).filter((a) => !/\.example\b/.test(a))).toEqual([]);
     }
   });
+});
+
+test.each([[1376, 250, 14, 48], [886, 250, 14, 48], [257, 600, 8, 30]])("ribbons are drawn to scale and never touch, %i by %i", (length, across, gap, first) => {
+  const all = ids.map((id) => line(read<System>(id, "record.json"))), times = all.map((x) => STATIONS.map(({ id }) => (id === "order" ? 0 : x[id].to - x[id].from)));
+  const { ribbons } = lay(times, length, across, gap, first);
+  const thick = (k: number, i: number) => ribbons[k][i].to - ribbons[k][i].from, per = (thick(0, 4) - 5) / times[0][4];
+  for (let i = 0; i < 6; i++) for (let k = 0; k < all.length; k++) {
+    expect(thick(k, i)).toBeCloseTo(5 + times[k][i] * per, 5);
+    expect(ribbons[k][i].from).toBeGreaterThanOrEqual(-0.01);
+    expect(ribbons[k][i].to).toBeLessThanOrEqual(across + 0.01);
+    if (k) expect(ribbons[k][i].from - ribbons[k - 1][i].to).toBeGreaterThanOrEqual(Math.min(gap, first) - 0.01);
+  }
 });

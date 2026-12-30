@@ -25,10 +25,10 @@ export function line(s: System, now?: number): Record<StationId, Stop> {
   const score = (version: number) => { const r = runs.filter((x) => x.version === version); return r.length === 2 ? `${r.reduce((n, x) => n + x.passed, 0)} of ${r.reduce((n, x) => n + x.total, 0)}` : ""; };
   const value: Record<StationId, [string, string]> = {
     order: [[s.request.team, s.request.customer].filter(Boolean).join(", "), ""],
-    plan: [plan ? `${partCount(plan.blueprint)} parts` : "", back.some((b) => b.part === "blueprint") ? "Sent back once" : "Passed first time"],
+    plan: [plan ? `${partCount(plan.blueprint)} parts` : "", back.some((b) => b.part === "blueprint") ? "Sent back once" : "First try"],
     tests: [tests ? `${s.tests ?? (fin?.outcome === "released" ? testTotal(s) : tests.count)} tests` : "", "Written first"],
-    build: [partTests ? `${new Set(only(ev, "part").map((p) => p.id)).size} parts made` : `${only(ev, "part").length} made so far`, back.some((b) => b.part !== "blueprint") ? "1 part redone" : "Passed first time"],
-    check: [score(1), repairs.length ? score(repairs.length + 1) ? `Repaired, ${score(repairs.length + 1)}` : "Repairing" : score(1) ? "Passed first time" : ""],
+    build: [partTests ? `${new Set(only(ev, "part").map((p) => p.id)).size} parts made` : `${only(ev, "part").length} made so far`, back.some((b) => b.part !== "blueprint") ? "1 part redone" : "First try"],
+    check: [score(1), repairs.length ? score(repairs.length + 1) ? `Now ${score(repairs.length + 1)}` : "Repairing" : score(1) ? "First try" : ""],
     ship: [last ? `${last.passed} of ${last.total}` : "", fin ? (fin.outcome === "released" ? "Released" : "Not released") : ""],
   };
   return Object.fromEntries(STATIONS.map(({ id }, i) => {

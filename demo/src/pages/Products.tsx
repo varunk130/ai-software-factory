@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { type Move, type Run, type System, cents, describe, finalRuns, isReleased, useLoad, words } from "../data";
 import { Icon } from "../Icon";
+import { Band, team } from "../parts/look";
 import { AppFrame } from "../parts/AppFrame";
 import { Switch } from "../parts/Switch";
 import { shifts } from "./Order";
@@ -28,8 +29,10 @@ export function Products({ systems, id }: { systems: System[]; id?: string }) {
   const report = useMemo(() => shiftReport(run?.moves ?? [], [...shifts(b).flat().map((a) => a.id), "lead"]).filter((x) => x.ran && (x.id !== "lead" || x.used.length || x.stops.length)), [run, b]);
   return (
     <>
-      <div className="title-row"><div><h1>Products</h1><p className="lead">Finished teams at work. Pick a team and a job to see what it did and what it delivered.</p></div></div>
-      <Switch label="Team" options={all.map((x) => ({ id: x.id, name: x.blueprint!.name }))} value={s.id} onChange={(x) => (location.hash = `#/products/${x}`)} />
+      <Band style={team(s.id)} title="Products" lead="Finished teams at work. Pick a team and a job to see what it did and what it delivered.">
+        <Switch label="Team" options={all.map((x) => ({ id: x.id, name: x.blueprint!.name }))} value={s.id} onChange={(x) => (location.hash = `#/products/${x}`)} />
+      </Band>
+      <div className="wrap" style={team(s.id)}>
       <div className="desk card">
         <section className="did">
           <label htmlFor="job">Job</label>
@@ -44,6 +47,7 @@ export function Products({ systems, id }: { systems: System[]; id?: string }) {
           <p className="soft">Finished in {Math.round(job.seconds)} seconds for {cents(job.usd)}.</p>
         </section>
         <section className="made"><div className="window"><h2>What the team delivered</h2></div>{run && <AppFrame base={s.base} result={run.result} title={b.app.name} />}</section>
+      </div>
       </div>
     </>
   );

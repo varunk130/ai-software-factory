@@ -3,9 +3,10 @@ import { type Result, load } from "../data";
 import { bundleProduct } from "./bundle";
 
 const POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'";
-const LOOK = {
-  dark: "--page:#151920;--card:#1c222b;--ink:#eceff4;--soft:#a0a9b6;--line:#2b323d;--accent:#8fabff;--accent-ink:#0e1116;--good:#5ccf9b;--warn:#e9b45a;--bad:#ff8e84",
-  light: "--page:#ffffff;--card:#f7f8fa;--ink:#14181f;--soft:#56606e;--line:#e2e5ea;--accent:#2347c5;--accent-ink:#ffffff;--good:#0c7148;--warn:#8a5300;--bad:#b3261e",
+/** The app wears the page's theme. It can't read this page, so its colors are handed over. */
+const look = () => {
+  const css = getComputedStyle(document.documentElement), from = { page: "card", card: "alt", ink: "ink", soft: "soft", line: "line", accent: "accent", "accent-ink": "on-accent", good: "good", warn: "warn", bad: "bad" };
+  return `color-scheme:${css.colorScheme};` + Object.entries(from).map(([to, name]) => `--${to}:${css.getPropertyValue(`--${name}`).trim()}`).join(";");
 };
 const safe = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
 const RUN = `
@@ -25,13 +26,13 @@ root.addEventListener("keydown", (e) => { const t = e.target.closest("[data-act]
 /** An app the factory wrote. It runs in a closed frame: no network, and no way to read this page. */
 export function AppFrame({ base, result, title }: { base: string; result: Result; title: string }) {
   const [html, set] = useState<string>();
-  const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  const { theme } = document.documentElement.dataset;
   useEffect(() => {
     let on = true;
     load<Record<string, string>>(`${base}/files.json`).then((files) => {
       const script = RUN.replace("CODE", () => safe(files["app/app.mjs"])).replace("RESULT", () => safe(result));
       const style = files["app/style.css"].replaceAll("</", "<\\/");
-      if (on) set(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${POLICY}"><meta name="viewport" content="width=device-width"><style>:root{color-scheme:${theme};${LOOK[theme]}}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit}</style><style>${style}</style></head><body><div id="root"></div><script>${script}</script></body></html>`);
+      if (on) set(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${POLICY}"><meta name="viewport" content="width=device-width"><style>:root{${look()}}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit}</style><style>${style}</style></head><body><div id="root"></div><script>${script}</script></body></html>`);
     }, () => {});
     return () => { on = false; };
   }, [base, result, theme]);

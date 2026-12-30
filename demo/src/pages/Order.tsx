@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { type Blueprint, type Kind, type Run, type System, cents, clock, describe, finalRuns, load, partCount, plainProblem, testTotal, useLoad } from "../data";
 import { STATIONS, type StationId, line, makes } from "../line";
 import { Icon } from "../Icon";
+import { Band, Marks, team } from "../parts/look";
 import { Part } from "../parts/Part";
 
 const many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
@@ -19,11 +20,10 @@ export function Order({ s, station }: { s: System; station?: string }) {
     : here === "order" ? <TheOrder s={s} /> : here === "plan" ? <ThePlan s={s} /> : here === "tests" ? <TheTests s={s} /> : here === "build" ? <TheBuild s={s} /> : here === "check" ? <TheCheck s={s} /> : <TheShip s={s} />;
   return (
     <>
-      <a className="back" href="#/factory">All orders</a>
-      <div className="title-row"><div><h1>{s.blueprint?.name ?? "New order"}</h1><p className="lead">{at.order.value}</p></div>
-        <dl className="mini"><div><dt>Status</dt><dd>{s.outcome === "released" ? "Released" : s.outcome === "building" ? `At ${STATIONS.find((x) => x.id === working)?.name}` : "Not released"}</dd></div><div><dt>Time</dt><dd>{clock(at.ship.to)}</dd></div><div><dt>Model cost</dt><dd>{cents(usd)}</dd></div></dl>
-      </div>
-      <ol className="line">{STATIONS.map((x, i) => <li key={x.id}><a href={go(x.id)} className={`${at[x.id].state} ${at[x.id].fixed ? "fixed" : ""}`} aria-current={x.id === here ? "step" : undefined}><span>{i + 1}. {x.name}</span><b>{at[x.id].state === "waiting" ? "Waiting" : i === 0 ? "Received" : at[x.id].value || "Working"}</b></a></li>)}</ol>
+      <Band style={team(s.id)} back={<a className="back" href="#/factory">All orders</a>} title={s.blueprint?.name ?? "New order"} lead={at.order.value} side={<dl className="mini"><div><dt>Status</dt><dd>{s.outcome === "released" ? "Released" : s.outcome === "building" ? `At ${STATIONS.find((x) => x.id === working)?.name}` : "Not released"}</dd></div><div><dt>Time</dt><dd>{clock(at.ship.to)}</dd></div><div><dt>Model cost</dt><dd>{cents(usd)}</dd></div></dl>}>
+        <ol className="line">{STATIONS.map((x, i) => <li key={x.id}><a href={go(x.id)} className={`${at[x.id].state} ${at[x.id].fixed ? "fixed" : ""}`} aria-current={x.id === here ? "step" : undefined}><span>{i + 1}. {x.name}</span><b>{at[x.id].state === "waiting" ? "Waiting" : i === 0 ? "Received" : at[x.id].value || "Working"}</b></a></li>)}</ol>
+      </Band>
+      <div className="wrap" style={team(s.id)}>
       <div className="station card">
         <aside>
           <h2>{info.name}</h2><p>{info.does}</p>
@@ -34,6 +34,7 @@ export function Order({ s, station }: { s: System; station?: string }) {
         <div className="work">{body}</div>
       </div>
       <nav className="steps" aria-label="Stations">{n > 0 ? <a className="button quiet" href={go(STATIONS[n - 1].id)}>Back to {STATIONS[n - 1].name}</a> : <span />}{n < 5 ? <a className="button" href={go(STATIONS[n + 1].id)}>Next: {STATIONS[n + 1].name}</a> : s.outcome === "released" && <a className="button" href={`#/products/${s.id}`}>See it at work</a>}</nav>
+      </div>
     </>
   );
 }
@@ -64,7 +65,7 @@ function ThePlan({ s }: { s: System }) {
     <>
       {back?.type === "sent-back" && <p className="notice"><b>Sent back once.</b> {back.problems.map(plainProblem).join(". ")}. The architect added one.</p>}
       <h3>The team</h3>
-      <ol className="shifts">{shifts(b).map((group, i) => <li key={i}><h4>Step {i + 1}{group.length > 1 ? ", at the same time" : ""}</h4>{group.map((a) => <div key={a.id}><b>{a.name}</b><p>{a.does}</p><small>Claude {MODEL[a.model]}</small></div>)}</li>)}</ol>
+      <ol className="shifts">{shifts(b).map((group, i) => <li key={i}><h4>Step {i + 1}{group.length > 1 ? ", at the same time" : ""}</h4>{group.map((a) => <div key={a.id}><b>{a.name}</b><p>{a.does}</p><small className={`model ${a.model}`}>Claude {MODEL[a.model]}</small></div>)}</li>)}</ol>
       <div className="three">
         <div><h3><Icon name="connector" />Connects to</h3><ul className="plain-list">{b.connectors.map((c) => <li key={c.id}><b>{c.name}</b> {c.does}</li>)}</ul></div>
         <div><h3><Icon name="skill" />Knows how to</h3><ul className="plain-list">{b.skills.map((c) => <li key={c.id}><b>{c.name}</b> {c.reuse ? "Reused from an earlier order" : c.does}</li>)}</ul></div>
@@ -129,7 +130,7 @@ function TheCheck({ s }: { s: System }) {
   return (
     <>
       <table className="scores"><thead><tr><th>Practice job</th>{Array.from({ length: tries }, (_, i) => <th key={i}>{i ? "After repair" : "First try"}</th>)}</tr></thead>
-        <tbody>{jobs.map((j) => <tr key={j.id}><th>{j.name}</th>{Array.from({ length: tries }, (_, i) => { const r = runs.find((x) => x.scenario === j.id && x.version === i + 1); return <td key={i} className={r ? (r.passed === r.total ? "ok" : "bad") : ""}>{r ? `${r.passed} of ${r.total}` : "Running"}</td>; })}</tr>)}</tbody></table>
+        <tbody>{jobs.map((j) => <tr key={j.id}><th>{j.name}</th>{Array.from({ length: tries }, (_, i) => { const r = runs.find((x) => x.scenario === j.id && x.version === i + 1); return <td key={i}>{r ? <Marks passed={r.passed} total={r.total} /> : "Running"}</td>; })}</tr>)}</tbody></table>
       {repairs.length === 0 && runs.length === 2 && <p className="big-line">Both jobs passed first time, so there was nothing to repair.</p>}
       {repairs.map((r) => (
         <dl className="repair" key={r.version}>
