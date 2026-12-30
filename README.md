@@ -2,9 +2,11 @@
 
 **Describe a piece of business work. Get a tested team of AI agents that does it.**
 
-[See it work](#see-it-work) · [Sample projects](#sample-projects) · [How it works](#how-it-works) · [Run it](#run-it)
+[Sample projects](#sample-projects) · [How it works](#how-it-works) · [Run it](#run-it)
 
-![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)
+![A walk through the demo: four orders move through the factory, one team is repaired after a failed practice job, and two finished teams show what they delivered](docs/demo.gif)
+
+*Recorded builds, replayed faster than they ran.*
 
 ## TLDR
 
@@ -18,12 +20,6 @@
 | **Status** | Working. The demo needs no account or key. No company uses it yet. |
 
 Sources are in [The market](#the-market).
-
-## See it work
-
-![A walk through the demo: four orders move through the factory, one team is repaired after a failed practice job, and two finished teams show what they delivered](docs/demo.gif)
-
-*Recorded builds, replayed faster than they ran.*
 
 ## Sample projects
 
