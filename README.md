@@ -33,6 +33,10 @@ Each one started as a few plain sentences. Open any of them to see the finished 
 | **Invoice Check**<br>Finance | Match supplier invoices to orders and deliveries | Mismatches, and notes to suppliers waiting for approval | [Demo](https://varunk130.github.io/ai-software-factory/#/products/invoice-check) · [Files](systems/invoice-check) |
 | **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Demo](https://varunk130.github.io/ai-software-factory/#/library/app) · [Files](app-line) |
 
+[![Renewal Risk Review at work: what each agent did on the left, the renewals at risk and the evidence on the right](docs/product.jpg)](https://varunk130.github.io/ai-software-factory/#/products/renewal-desk)
+
+*Renewal Risk Review at work. Each agent's steps are on the left, with the guardrail that stopped an offer. The result a person reviews is on the right.*
+
 The companies and their data are made up. The builds are real recordings from December 28, 2026.
 
 ## How it works
