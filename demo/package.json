@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "prepare-runs": "node scripts/prepare.mjs",
+    "prepare-runs": "cd .. && python3 -m factory prepare",
     "dev": "npm run prepare-runs && vite",
     "build": "npm run prepare-runs && tsc --noEmit && vite build",
     "preview": "vite preview",

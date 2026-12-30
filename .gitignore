@@ -5,3 +5,4 @@ dist
 live-runs
 demo/public/apps
 demo/public/systems
+__pycache__

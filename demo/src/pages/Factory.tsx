@@ -83,7 +83,7 @@ function NewOrder({ canBuild, onBuilt }: { canBuild: boolean; onBuilt: (id: stri
     if (r?.ok) onBuilt(got.id);
     else setProblem(got?.error ?? "The factory didn't answer. Check that it's still running.");
   };
-  if (!canBuild) return <div className="new card"><h2>Place an order on your own Mac</h2><p className="soft">New orders need Claude Code, signed in. This page shows recorded ones.</p><pre className="code">git clone https://github.com/varunk130/ai-software-factory{"\n"}cd ai-software-factory{"\n"}npm install && npm start</pre></div>;
+  if (!canBuild) return <div className="new card"><h2>Place an order on your own Mac</h2><p className="soft">New orders need Claude Code, signed in. This page shows recorded ones.</p><pre className="code">git clone https://github.com/varunk130/ai-software-factory{"\n"}cd ai-software-factory{"\n"}python3 -m factory start</pre></div>;
   return (
     <form className="new card" onSubmit={(e) => { e.preventDefault(); void begin(); }}>
       <h2><label htmlFor="words">What work should the team do?</label></h2>
