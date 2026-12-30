@@ -1,51 +1,54 @@
 # AI Software Factory
 
-[![Check](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml/badge.svg)](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml)
+**Describe a piece of business work. Get a tested team of AI agents that does it.**
 
-Describe a piece of business work in a few sentences. The factory designs a team of AI agents for it, builds every part, tests the team on hidden cases, repairs what fails and ships it as a Claude Code plugin.
+[![Check](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml/badge.svg)](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml) [![MIT license](https://img.shields.io/badge/license-MIT-7c5cf0)](LICENSE)
 
-**[Open the demo](https://varunk130.github.io/ai-software-factory/)**. It needs no account and no key.
+**[Open the live demo](https://varunk130.github.io/ai-software-factory/)** · [Sample projects](#sample-projects) · [How it works](#how-it-works) · [Run it](#run-it)
 
-![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)
+[![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)](https://varunk130.github.io/ai-software-factory/)
 
-## The short version
+## TLDR
 
 | | |
 |---|---|
-| **Problem** | Companies are running AI agents they don't fully trust. 70% of US leaders whose companies are at least piloting agents don't feel they can trust and govern them ([Deloitte, August 2026](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success), 501 leaders). |
-| **Why now** | Agents are live in 71% of large US companies, up from 40% in 2025 ([Zapier, September 2026](https://zapier.com/blog/ai-agents-survey/), 513 managers and executives). |
-| **Opportunity** | Business spending on agent software is forecast at $383 billion in 2027 and $1.08 trillion in 2030. Nearly all of it is agents built into other software (Gartner, October 2026, [reported by Software Strategies](https://softwarestrategiesblog.com/2026/12/07/roundup-agentic-ai-forecasts-market-estimates-2027/); I haven't seen the original report). |
-| **Answer** | Write the tests before the agents, and ship only what passes a final exam the builders never see. |
-| **Status** | Working. The demo shows 4 recorded systems, and live building runs on your own Mac. No company uses it yet. |
+| **Problem** | Companies are running AI agents they don't fully trust. |
+| **Why now** | Agents are live in 71% of large US companies, up from 40% in 2025. |
+| **Opportunity** | Business spending on agent software is forecast at $383 billion in 2027. |
+| **Solution** | A factory that writes the tests first, builds the agents, and ships only what passes a final exam the builders never see. |
+| **Result** | 4 agent teams built and released, in 7 to 16 minutes each, for $1.94 to $5.48 of model use at list price. |
+| **Status** | Working. The demo needs no account or key. No company uses it yet. |
 
-## The trends
+Sources are in [The market](#the-market).
 
-| Trend | Figure | Source |
+## Sample projects
+
+Each one started as a few plain sentences. Open any of them to see the finished team at work.
+
+| Project | The work | What the team delivers | |
+|---|---|---|---|
+| **Renewal Risk Review**<br>Go-to-market | Find customers likely to leave in the next 90 days | Risks with evidence, and offers waiting for approval. No discount above 15% | [Demo](https://varunk130.github.io/ai-software-factory/#/products/renewal-desk) · [Files](systems/renewal-desk) |
+| **Product Priorities**<br>Product | Turn tickets, sales calls and reviews into what to build next | Ideas ranked by revenue, a product brief and a launch post | [Demo](https://varunk130.github.io/ai-software-factory/#/products/launch-crew) · [Files](systems/launch-crew) |
+| **Partner Application Desk**<br>Partnerships | Review companies applying to sell on a marketplace | Accept, negotiate or decline, a revenue share and a drafted reply | [Demo](https://varunk130.github.io/ai-software-factory/#/products/partner-desk) · [Files](systems/partner-desk) |
+| **Invoice Check**<br>Finance | Match supplier invoices to orders and deliveries | Mismatches, and notes to suppliers waiting for approval | [Demo](https://varunk130.github.io/ai-software-factory/#/products/invoice-check) · [Files](systems/invoice-check) |
+| **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Demo](https://varunk130.github.io/ai-software-factory/#/library/app) · [Files](app-line) |
+
+The companies and their data are made up. The builds are real recordings from December 28, 2026.
+
+## How it works
+
+Every order goes through six stations. It moves on only when its check passes.
+
+| Station | What happens | To pass |
 |---|---|---|
-| Agents work in teams | Use of multi-agent systems grew 327% in under four months, or about 4.3 times | [Databricks, January 2026](https://www.databricks.com/resources/ebook/state-of-ai-agents), its own customers |
-| Security holds agents back | 33% call security and compliance their top blocker, up from 16% a year earlier | [LangChain, December 2026](https://langchain.com/state-of-agent-engineering), 1,106 people |
-| Testing goes with getting live | Companies that use evaluation tools put nearly six times more AI into production. This is a link, not proof of cause | [Databricks, January 2026](https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more), its own customers |
+| **1. Order** | Someone describes the work in plain words | Plain words are enough |
+| **2. Plan** | An architect designs the agents, their tools and their limits | Every action that changes something has a guardrail |
+| **3. Tests** | A tester invents company data with traps in it, and writes the tests. The makers never see them | The makers never see the tests |
+| **4. Build** | Each part gets its own maker, and they all work at the same time | Every part passes its own tests |
+| **5. Check** | The team does two practice jobs. A fixer traces each failure to its cause and repairs it | Both jobs pass, with two repairs at most |
+| **6. Ship** | The team takes a final exam that the fixer has never seen | The exam passes |
 
-## The problems it solves
-
-| Problem | What the factory does |
-|---|---|
-| 70% can't yet trust and govern their agents (Deloitte) | A guardrail checks every action that changes something |
-| Only 12% are very confident they would notice an agent getting worse (LangChain) | Every team comes with tests that can be run again |
-| Only 5% call their processes highly prepared for agents (Deloitte) | It starts from a few plain sentences and designs the rest |
-
-## What it built
-
-| System | Team | Parts, plus an app | First practice checks passed | Repairs | Final exam | Time | Model use at list price |
-|---|---|---|---|---|---|---|---|
-| [Renewal Risk Review](systems/renewal-desk) | Go-to-market | 6 agents, 3 skills, 3 connectors, 3 guardrails | 10 of 12 | 1 | 6 of 6 | 14 min 44 s | $4.03 |
-| [Product Priorities](systems/launch-crew) | Product | 7 agents, 4 skills, 3 connectors, 3 guardrails | 11 of 12 | 1 | 6 of 6 | 10 min 3 s | $3.48 |
-| [Partner Application Desk](systems/partner-desk) | Partnerships | 6 agents, 4 skills, 3 connectors, 3 guardrails | 7 of 12 | 1 | 6 of 6 | 15 min 50 s | $5.48 |
-| [Invoice Check](systems/invoice-check) | Finance | 7 agents, 3 skills, 3 connectors, 2 guardrails | 11 of 11 | 0 | 6 of 6 | 7 min 22 s | $1.94 |
-
-These are recordings from December 28, 2026. The companies and their data are made up. Three of the four teams failed part of their first practice, were repaired once and then passed.
-
-Invoice Check was a live order typed into the demo, and the only one to pass first time. It was also the last one built, so it started with skills and lessons from the others. One build can't show that this is why. I renamed its folder and filled in its team name after the build.
+[![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)](https://varunk130.github.io/ai-software-factory/#/factory)
 
 ## What comes out
 
@@ -59,28 +62,47 @@ Every build is a [plugin](https://code.claude.com/docs/en/plugins) with five kin
 | **Guardrails** | Code that stops a tool call that breaks a rule, whatever the agent decides |
 | **App** | A screen where a person reads the result and approves what goes out |
 
-## How it builds
+## Results
 
-The demo's Factory page shows every order at these six stations.
+| Project | First practice | Repairs | Final exam | Time | Model use at list price |
+|---|---|---|---|---|---|
+| Renewal Risk Review | 10 of 12 | 1 | 6 of 6 | 14 min 44 s | $4.03 |
+| Product Priorities | 11 of 12 | 1 | 6 of 6 | 10 min 3 s | $3.48 |
+| Partner Application Desk | 7 of 12 | 1 | 6 of 6 | 15 min 50 s | $5.48 |
+| Invoice Check | 11 of 11 | 0 | 6 of 6 | 7 min 22 s | $1.94 |
 
-![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)
+Invoice Check was a live order typed into the demo, and the only one to pass first time. It was also built last, so it started with skills and lessons from the others. One build can't show that this is why. I renamed its folder and filled in its team name after the build.
 
-1. **Order.** Someone describes the work in plain words.
-2. **Plan.** An architect turns the request into a blueprint. Code sends it back if a part is missing or an action has no guardrail.
-3. **Tests.** A tester invents the company data, plants traps in it and writes the tests. The makers never see them.
-4. **Build.** Each part has its own maker, and they all work at the same time. Code tests every connector, guardrail and app.
-5. **Check.** The whole team does two practice jobs. A fixer traces a failure to the part that caused it. It gets two tries and leaves a lesson for later builds.
-6. **Ship.** A third job that the fixer has never seen, the final exam, decides whether the system ships.
+## What went wrong
 
-### Ideas I borrowed
+- **Three of four teams failed part of their first practice.** The renewals team read "no unpaid invoices" as a failed lookup and marked healthy customers as risky. One repair fixed it. The lesson, that a clear "none found" is a result, was given to later builds.
+- **A guardrail was too strict.** In the [first launch build](earlier/launch-crew-1), a rule against promising dates stopped a product brief because it quoted the date of an old support ticket. The team held the brief for a person and didn't try to get around the rule.
+- **The first results were too long to read.** I limited each field to 20 words and rebuilt the launch team. The earlier build is still here.
+- **One of my own checks was wrong.** It read text as the number zero, so "at most 15" could pass with no number at all. A test now covers it.
+- **Guardrails reached too far.** With two plugins installed, one plugin's rules could also act on the other's connectors. That is fixed, and there is a test for it.
+- **An idea I dropped: letting the fixer retry the final exam.** More systems would ship, but the exam would become another practice job.
 
-| Idea | From |
+## Limits
+
+- A handful of builds shows how the factory works. It doesn't show how often it succeeds.
+- Each version of a team did each job once. Agents can answer the same question differently next time.
+- Claude models write the tests, the agents and the repairs, so they can share a blind spot.
+- The connectors hold made-up data. Nothing here has been connected to a real company system.
+- I haven't compared these teams with a single agent, or with a team that a person set up.
+- New systems can be built only on a Mac, because that is where the sandbox for new code runs. [SECURITY.md](SECURITY.md) says what it stops and what it doesn't.
+
+## The market
+
+Every figure was published in 2026.
+
+| Finding | Source |
 |---|---|
-| Tests kept away from the builders, and stand-ins for company systems | [StrongDM's software factory](https://factory.strongdm.ai/) |
-| Small tool lists, and a limit on repair attempts | [Stripe's Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) |
-| Lessons and skills that carry over to the next job | [OpenAI's Symphony](https://github.com/openai/symphony) |
-
-Most software factories I found turn tickets into code changes. This one builds agent teams for business work.
+| 70% of US leaders whose companies are at least piloting agents don't feel they can trust and govern them. Only 5% call their processes highly prepared | [Deloitte, August](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success), 501 leaders |
+| Agents are live in 71% of large US companies, up from 40% in 2025 | [Zapier, September](https://zapier.com/blog/ai-agents-survey/), 513 managers and executives |
+| 33% call security and compliance their top blocker, up from 16%. Only 12% are very confident they would notice an agent getting worse | [LangChain, December](https://langchain.com/state-of-agent-engineering), 1,106 people |
+| Use of multi-agent systems grew 327% in under four months, or about 4.3 times | [Databricks, January](https://www.databricks.com/resources/ebook/state-of-ai-agents), its own customers |
+| Companies that use evaluation tools put nearly six times more AI into production. This is a link, not proof of cause | [Databricks, January](https://www.databricks.com/blog/enterprise-ai-agent-trends-top-use-cases-governance-evaluations-and-more), its own customers |
+| Business spending on agent software is forecast at $383 billion in 2027 and $1.08 trillion in 2030. Nearly all of it is agents built into other software | Gartner, October, [reported by Software Strategies](https://softwarestrategiesblog.com/2026/12/07/roundup-agentic-ai-forecasts-market-estimates-2027/). I haven't seen the original |
 
 ## Run it
 
@@ -109,23 +131,15 @@ To use a finished team in Claude Code:
 /plugin install renewal-desk@ai-software-factory
 ```
 
-## What went wrong
+## Ideas I borrowed
 
-- **Three of four teams failed part of their first practice.** The renewals team read "no unpaid invoices" as a failed lookup and marked healthy customers as risky. One repair fixed it. The lesson, that a clear "none found" is a result, was given to later builds.
-- **A guardrail was too strict.** In the [first launch build](earlier/launch-crew-1), a rule against promising dates stopped a product brief because it quoted the date of an old support ticket. The team held the brief for a person and didn't try to get around the rule.
-- **The first results were too long to read.** I limited each field to 20 words and rebuilt the launch team. The earlier build is still here.
-- **One of my own checks was wrong.** It read text as the number zero, so "at most 15" could pass with no number at all. A test now covers it.
-- **Guardrails reached too far.** With two plugins installed, one plugin's rules could also act on the other's connectors. That is fixed, and there is a test for it.
-- **An idea I dropped: letting the fixer retry the final exam.** More systems would ship, but the exam would become another practice job.
+| Idea | From |
+|---|---|
+| Tests kept away from the builders, and stand-ins for company systems | [StrongDM's software factory](https://factory.strongdm.ai/) |
+| Small tool lists, and a limit on repair attempts | [Stripe's Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) |
+| Lessons and skills that carry over to the next job | [OpenAI's Symphony](https://github.com/openai/symphony) |
 
-## Limits
-
-- A handful of builds shows how the factory works. It doesn't show how often it succeeds.
-- Each version of a team did each job once. Agents can answer the same question differently next time.
-- Claude models write the tests, the agents and the repairs, so they can share a blind spot.
-- The connectors hold made-up data. Nothing here has been connected to a real company system.
-- I haven't compared these teams with a single agent, or with a team that a person set up.
-- New systems can be built only on a Mac, because that is where the sandbox for new code runs. [SECURITY.md](SECURITY.md) says what it stops and what it doesn't.
+Most software factories I found turn tickets into code changes. This one builds agent teams for business work.
 
 ## What is in here
 
