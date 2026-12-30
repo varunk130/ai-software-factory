@@ -2,12 +2,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { type Blueprint, type Kind } from "../data";
 import { Icon } from "../Icon";
 
-export const THEMES = [["day", "Day"], ["night", "Night"], ["forest", "Forest"], ["plum", "Plum"]] as const;
-/** A team keeps its color on every page and in every theme. */
+/** A team keeps its color on every page: a strong one for marks and a pastel for blocks. */
 const SLOT: Record<string, number> = { "renewal-desk": 1, "launch-crew": 2, "partner-desk": 3, "invoice-check": 4 };
-export const team = (id: string) => ({ "--team": `var(--t${SLOT[id] ?? 5})` }) as CSSProperties;
+export const team = (id: string) => { const n = SLOT[id] ?? 5; return { "--team": `var(--t${n})`, "--pastel": `var(--p${n})`, "--on": n === 1 ? "#fff" : "var(--ink)" } as CSSProperties; };
 
-/** The colored band at the top of every page. */
+/** The pastel block at the top of a page. */
 export function Band({ title, lead, side, children, back, style }: { title: ReactNode; lead?: ReactNode; side?: ReactNode; children?: ReactNode; back?: ReactNode; style?: CSSProperties }) {
   return <section className="band" style={style}><div className="wrap">{back}<div className="title-row"><div><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>{side}</div>{children}</div></section>;
 }

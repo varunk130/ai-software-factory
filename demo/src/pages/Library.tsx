@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { type Kind, type System, useLoad } from "../data";
 import { Icon } from "../Icon";
 import { AppFrame, BuiltApp } from "../parts/AppFrame";
@@ -30,7 +30,7 @@ export function Library({ systems, tab = "agent" }: { systems: System[]; tab?: s
   const picked = items.find((x) => key(x) === chosen[kind]) ?? (chosen[kind] === "tool-budget" ? undefined : items[0]);
   return (
     <>
-      <Band title="Library" lead="Every part the factory has made. Later orders can reuse the skills.">
+      <Band style={{ "--pastel": "var(--p4)" } as CSSProperties} title="Library" lead="Every part the factory has made. Later orders can reuse the skills.">
         <Switch label="Kind of part" options={TABS} value={kind} onChange={(t) => (location.hash = `#/library/${t}`)} />
       </Band>
       <div className="wrap">

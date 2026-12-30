@@ -3,7 +3,7 @@ import { type Result, load } from "../data";
 import { bundleProduct } from "./bundle";
 
 const POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'";
-/** The app wears the page's theme. It can't read this page, so its colors are handed over. */
+/** The app wears the page's colors. It can't read this page, so its colors are handed over. */
 const look = () => {
   const css = getComputedStyle(document.documentElement), from = { page: "card", card: "alt", ink: "ink", soft: "soft", line: "line", accent: "accent", "accent-ink": "on-accent", good: "good", warn: "warn", bad: "bad" };
   return `color-scheme:${css.colorScheme};` + Object.entries(from).map(([to, name]) => `--${to}:${css.getPropertyValue(`--${name}`).trim()}`).join(";");
@@ -26,7 +26,6 @@ root.addEventListener("keydown", (e) => { const t = e.target.closest("[data-act]
 /** An app the factory wrote. It runs in a closed frame: no network, and no way to read this page. */
 export function AppFrame({ base, result, title }: { base: string; result: Result; title: string }) {
   const [html, set] = useState<string>();
-  const { theme } = document.documentElement.dataset;
   useEffect(() => {
     let on = true;
     load<Record<string, string>>(`${base}/files.json`).then((files) => {
@@ -35,13 +34,13 @@ export function AppFrame({ base, result, title }: { base: string; result: Result
       if (on) set(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${POLICY}"><meta name="viewport" content="width=device-width"><style>:root{${look()}}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit}</style><style>${style}</style></head><body><div id="root"></div><script>${script}</script></body></html>`);
     }, () => {});
     return () => { on = false; };
-  }, [base, result, theme]);
-  return <iframe className="app-frame" srcDoc={html} title={title} sandbox="allow-scripts" />;
+  }, [base, result]);
+  return html === undefined ? null : <iframe className="app-frame" srcDoc={html} title={title} sandbox="allow-scripts" />;
 }
 
 /** The older kind of product: a full app built from one request, with its own rules and tests. */
 export function BuiltApp({ folder, title }: { folder: string; title: string }) {
   const [html, set] = useState<string>();
   useEffect(() => { let on = true; bundleProduct(folder).then((h) => on && set(h), () => {}); return () => { on = false; }; }, [folder]);
-  return <iframe className="app-frame" srcDoc={html} title={title} sandbox="allow-scripts allow-forms" />;
+  return html === undefined ? null : <iframe className="app-frame" srcDoc={html} title={title} sandbox="allow-scripts allow-forms" />;
 }

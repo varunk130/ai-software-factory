@@ -28,7 +28,7 @@ function Columns({ from, to }: { from: [string, number, string]; to: [string, nu
 function Problem({ n, says, source, answer }: { n: number; says: string; source: ReactNode; answer: string }) {
   return <li className="problem"><div className="top"><Hundred now={n} says={`${n} of 100`} /><div><strong>{n}%</strong><p>{says}</p>{source}</div></div><p className="answer"><Icon name="check" /><span>{answer}</span></p></li>;
 }
-const IN_SHORT: Record<string, string> = { order: "Plain words come in", plan: "Design the agent team", tests: "Write hidden tests", build: "Make every part at once", check: "Practice, then repair", ship: "Pass a final exam" };
+const IN_SHORT: Record<string, string> = { order: "Plain words come in", plan: "Design the team", tests: "Write hidden tests", build: "Make every part", check: "Practice, then repair", ship: "Pass a final exam" };
 
 export function Overview({ systems }: { systems: System[] }) {
   return (
@@ -48,10 +48,12 @@ export function Overview({ systems }: { systems: System[] }) {
             <div><dt>Status</dt><dd>{systems.length} teams built and tested. No company uses it yet.</dd></div>
           </dl></div>
         </div>
+        <div className="flow">
         <ol className="stations">{STATIONS.map((x, i) => <li key={x.id}><b>{i + 1}. {x.name}</b><span>{IN_SHORT[x.id]}</span></li>)}</ol>
         <ul className="legend">{systems.map((s) => <li key={s.id} style={team(s.id)}><i />{s.blueprint!.name}</li>)}</ul>
         <Ribbons systems={systems} />
         <p className="reading"><span>Four real orders. The thicker the ribbon, the longer it took.</span><span><i className="badge-key"><Icon name="again" size={13} /></i>Sent back, fixed, then passed</span></p>
+        </div>
       </div></section>
 
       <div className="wrap">

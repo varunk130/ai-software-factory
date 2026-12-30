@@ -3,7 +3,7 @@ import { type System, clock } from "../data";
 import { STATIONS, line } from "../line";
 import { team } from "./look";
 
-const FLAT = 0.24, STRANDS = 6;
+const FLAT = 0.24;
 export interface Edge { along: number; from: number; to: number }
 
 /** Where each ribbon's two edges run. Thickness is the time an order spent at a station. */
@@ -42,18 +42,17 @@ export function Ribbons({ systems }: { systems: System[] }) {
   return (
     <div className={`ribbons ${down ? "down" : ""}`} ref={box} onMouseLeave={() => setOver(undefined)}>
       <svg width={w} height={down ? length : across} role="img" aria-label={`Time spent at each station by ${systems.map((s) => s.blueprint!.name).join(", ")}. Checking takes the longest.`}>
-        <g className="flowing" transform={down ? "translate(86 0)" : undefined}>
+        <g transform={down ? "translate(86 0)" : undefined}>
           {ribbons.map((edges, k) => (
             <g key={systems[k].id} style={team(systems[k].id)} className={over && over.k !== k ? "ribbon dim" : "ribbon"}>
               <path className="body" d={curve(edges.map((e) => [e.along, e.from]), step, length, down) + curve(edges.map((e) => [e.along, e.to]), step, length, down, true) + "Z"} />
-              {Array.from({ length: STRANDS }, (_, j) => (j + 1) / (STRANDS + 1)).map((t) => <path key={t} className="strand" style={{ opacity: 0.06 + 0.26 * (1 - t) }} d={curve(edges.map((e) => [e.along, e.from + (e.to - e.from) * t]), step, length, down)} />)}
             </g>
           ))}
         </g>
         {ribbons.map((edges, k) => edges.map((e, i) => {
           const { id } = STATIONS[i], x = at[k][id], c = place(e.along, (e.from + e.to) / 2), thick = e.to - e.from, tall = Math.max(24, thick);
           return (
-            <g key={systems[k].id + id} className={over && over.k !== k ? "stop dim" : "stop"} onMouseEnter={() => setOver({ k, i })} onClick={() => (location.hash = `#/factory/${systems[k].id}/${id}`)}>
+            <g key={systems[k].id + id} style={team(systems[k].id)} className={over && over.k !== k ? "stop dim" : "stop"} onMouseEnter={() => setOver({ k, i })} onClick={() => (location.hash = `#/factory/${systems[k].id}/${id}`)}>
               <rect {...(down ? { x: c.x - tall / 2, y: c.y - step / 2, width: tall, height: step } : { x: c.x - step / 2, y: c.y - tall / 2, width: step, height: tall })} fill="transparent" />
               {i > 0 && thick > (down ? 34 : 21) && <text x={c.x} y={c.y + 5} textAnchor="middle">{clock(x.to - x.from)}</text>}
               {x.fixed && <g transform={down ? `translate(${c.x} ${c.y + 26})` : `translate(${c.x + step * 0.3} ${c.y})`}><rect className="badge" x={-10} y={-10} width={20} height={20} rx={5} /><path className="badge-mark" d="M-4.500 0a4.500 4.500 0 1 0 1.500-3.300M-4.500-4.800v3h3" /></g>}
