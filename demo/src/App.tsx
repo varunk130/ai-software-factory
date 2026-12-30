@@ -57,7 +57,7 @@ export function App() {
         {systems?.length === 0 && <p className="empty wrap">Nothing has been built yet.</p>}
         {systems && systems.length > 0 && (tab === "factory" ? (order ? <Order s={order} station={station} /> : <Factory orders={orders} canBuild={canBuild} onNew={(b) => { follow(b); location.hash = `#/factory/${b}`; }} />) : tab === "products" ? <Products systems={orders} id={id} /> : tab === "library" ? <Library systems={systems} tab={id} /> : <Overview systems={systems} />)}
       </main>
-      <footer className="wrap">These are recordings of real builds. The companies and their data are made up.</footer>
+      <footer className="wrap">Sample data only: every customer, person and record is made up. The builds are real recordings.</footer>
     </>
   );
 }

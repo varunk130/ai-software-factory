@@ -8,6 +8,8 @@
 
 *Recorded builds, replayed faster than they ran.*
 
+> **Sample data only.** Every customer, person, email address and business record in the projects and the demo is made up. Any match with a real company or person is a coincidence. The only real companies named are the tools used and the sources cited below.
+
 ## TLDR
 
 | Question | Short answer |
@@ -37,7 +39,7 @@ Each one started as a few plain sentences. Open any of them to see the finished 
 
 *Renewal Risk Review at work. Each agent's steps are on the left, with the guardrail that stopped an offer. The result a person reviews is on the right.*
 
-The companies and their data are made up. The builds are real recordings from December 28, 2026.
+The builds are real recordings from December 28, 2026.
 
 ## How it works
 
