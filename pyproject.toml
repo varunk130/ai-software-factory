@@ -1,0 +1,11 @@
+[project]
+name = "ai-software-factory"
+version = "2.1.0"
+description = "Describe a piece of business work. Get a tested team of AI agents, packed as a Claude Code plugin."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/varunk130/ai-software-factory"
