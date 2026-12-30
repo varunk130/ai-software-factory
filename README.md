@@ -2,15 +2,13 @@
 
 **Describe a piece of business work. Get a tested team of AI agents that does it.**
 
-[![Check](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml/badge.svg)](https://github.com/varunk130/ai-software-factory/actions/workflows/check.yml) [![MIT license](https://img.shields.io/badge/license-MIT-7c5cf0)](LICENSE)
+[See it work](#see-it-work) · [Sample projects](#sample-projects) · [How it works](#how-it-works) · [Run it](#run-it)
 
-**[Open the live demo](https://varunk130.github.io/ai-software-factory/)** · [Sample projects](#sample-projects) · [How it works](#how-it-works) · [Run it](#run-it)
-
-[![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)](https://varunk130.github.io/ai-software-factory/)
+![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)
 
 ## TLDR
 
-| | |
+| Question | Short answer |
 |---|---|
 | **Problem** | Companies are running AI agents they don't fully trust. |
 | **Why now** | Agents are live in 71% of large US companies, up from 40% in 2025. |
@@ -21,19 +19,25 @@
 
 Sources are in [The market](#the-market).
 
+## See it work
+
+![A walk through the demo: four orders move through the factory, one team is repaired after a failed practice job, and two finished teams show what they delivered](docs/demo.gif)
+
+*Recorded builds, replayed faster than they ran.*
+
 ## Sample projects
 
 Each one started as a few plain sentences. Open any of them to see the finished team at work.
 
-| Project | The work | What the team delivers | |
+| Project | The work | What the team delivers | Files |
 |---|---|---|---|
-| **Renewal Risk Review**<br>Go-to-market | Find customers likely to leave in the next 90 days | Risks with evidence, and offers waiting for approval. No discount above 15% | [Demo](https://varunk130.github.io/ai-software-factory/#/products/renewal-desk) · [Files](systems/renewal-desk) |
-| **Product Priorities**<br>Product | Turn tickets, sales calls and reviews into what to build next | Ideas ranked by revenue, a product brief and a launch post | [Demo](https://varunk130.github.io/ai-software-factory/#/products/launch-crew) · [Files](systems/launch-crew) |
-| **Partner Application Desk**<br>Partnerships | Review companies applying to sell on a marketplace | Accept, negotiate or decline, a revenue share and a drafted reply | [Demo](https://varunk130.github.io/ai-software-factory/#/products/partner-desk) · [Files](systems/partner-desk) |
-| **Invoice Check**<br>Finance | Match supplier invoices to orders and deliveries | Mismatches, and notes to suppliers waiting for approval | [Demo](https://varunk130.github.io/ai-software-factory/#/products/invoice-check) · [Files](systems/invoice-check) |
-| **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Demo](https://varunk130.github.io/ai-software-factory/#/library/app) · [Files](app-line) |
+| **Renewal Risk Review**<br>Go-to-market | Find customers likely to leave in the next 90 days | Risks with evidence, and offers waiting for approval. No discount above 15% | [Open](systems/renewal-desk) |
+| **Product Priorities**<br>Product | Turn tickets, sales calls and reviews into what to build next | Ideas ranked by revenue, a product brief and a launch post | [Open](systems/launch-crew) |
+| **Partner Application Desk**<br>Partnerships | Review companies applying to sell on a marketplace | Accept, negotiate or decline, a revenue share and a drafted reply | [Open](systems/partner-desk) |
+| **Invoice Check**<br>Finance | Match supplier invoices to orders and deliveries | Mismatches, and notes to suppliers waiting for approval | [Open](systems/invoice-check) |
+| **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Open](app-line) |
 
-[![Renewal Risk Review at work: what each agent did on the left, the renewals at risk and the evidence on the right](docs/product.jpg)](https://varunk130.github.io/ai-software-factory/#/products/renewal-desk)
+![Renewal Risk Review at work: what each agent did on the left, the renewals at risk and the evidence on the right](docs/product.jpg)
 
 *Renewal Risk Review at work. Each agent's steps are on the left, with the guardrail that stopped an offer. The result a person reviews is on the right.*
 
@@ -47,12 +51,12 @@ Every order goes through six stations. It moves on only when its check passes.
 |---|---|---|
 | **1. Order** | Someone describes the work in plain words | Plain words are enough |
 | **2. Plan** | An architect designs the agents, their tools and their limits | Every action that changes something has a guardrail |
-| **3. Tests** | A tester invents company data with traps in it, and writes the tests. The makers never see them | The makers never see the tests |
+| **3. Tests** | A tester invents company data with traps in it, and writes the tests | The makers never see the tests |
 | **4. Build** | Each part gets its own maker, and they all work at the same time | Every part passes its own tests |
 | **5. Check** | The team does two practice jobs. A fixer traces each failure to its cause and repairs it | Both jobs pass, with two repairs at most |
 | **6. Ship** | The team takes a final exam that the fixer has never seen | The exam passes |
 
-[![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)](https://varunk130.github.io/ai-software-factory/#/factory)
+![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)
 
 ## What comes out
 
