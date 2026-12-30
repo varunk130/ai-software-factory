@@ -6,7 +6,7 @@ Describe a piece of business work in a few sentences. The factory designs a team
 
 **[Open the demo](https://varunk130.github.io/ai-software-factory/)**. It needs no account and no key.
 
-![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)
+![Four real orders drawn as ribbons through six stations. A thicker ribbon means more time](docs/overview.jpg)
 
 ## The short version
 
@@ -62,6 +62,8 @@ Every build is a [plugin](https://code.claude.com/docs/en/plugins) with five kin
 ## How it builds
 
 The demo's Factory page shows every order at these six stations.
+
+![The factory floor: four orders, and how each one went at six stations](docs/factory.jpg)
 
 1. **Order.** Someone describes the work in plain words.
 2. **Plan.** An architect turns the request into a blueprint. Code sends it back if a part is missing or an action has no guardrail.
