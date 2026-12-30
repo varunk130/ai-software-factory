@@ -31,7 +31,7 @@ Each one started as a few plain sentences. Open any of them to see the finished 
 | **Product Priorities**<br>Product | Turn tickets, sales calls and reviews into what to build next | Ideas ranked by revenue, a product brief and a launch post | [Open](systems/launch-crew) |
 | **Partner Application Desk**<br>Partnerships | Review companies applying to sell on a marketplace | Accept, negotiate or decline, a revenue share and a drafted reply | [Open](systems/partner-desk) |
 | **Invoice Check**<br>Finance | Match supplier invoices to orders and deliveries | Mismatches, and notes to suppliers waiting for approval | [Open](systems/invoice-check) |
-| **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Open](app-line) |
+| **Tool Budget**<br>Web app | Track what teams spend on AI tools | A working app, from the factory's first version | [Open](app_line) |
 
 ![Renewal Risk Review at work: what each agent did on the left, the renewals at risk and the evidence on the right](docs/product.jpg)
 
@@ -65,6 +65,8 @@ Every build is a [plugin](https://code.claude.com/docs/en/plugins) with five kin
 | **Connectors** | Links to company systems, built on the open Model Context Protocol (MCP) |
 | **Guardrails** | Code that stops a tool call that breaks a rule, whatever the agent decides |
 | **App** | A screen where a person reads the result and approves what goes out |
+
+The factory itself is Python. The parts inside a plugin are JavaScript, because the app has to run in a browser.
 
 ## Results
 
@@ -110,23 +112,23 @@ Every figure was published in 2026.
 
 ## Run it
 
-You need a Mac, [Node.js](https://nodejs.org) 24.2 or newer and [Claude Code](https://claude.com/claude-code), signed in.
+You need a Mac, [Python](https://www.python.org/downloads/) 3.12 or newer, [Node.js](https://nodejs.org) 24.2 or newer and [Claude Code](https://claude.com/claude-code), signed in.
 
 ```bash
 git clone https://github.com/varunk130/ai-software-factory
 cd ai-software-factory
-npm install
-npm start
+python3 -m factory start
 ```
 
 Open the address it prints and choose **Factory**, then **New order**. The recorded builds took 7 to 16 minutes. A build stops once its model use passes $12 at list price.
 
 | Command | What it does |
 |---|---|
-| `npm run factory -- renewal-desk` | Runs a saved request in the terminal |
-| `npm run factory -- --run renewal-desk "Which renewals in January worry you?"` | Gives a finished team a new job |
-| `npm run verify` | Repeats every part test and rescores every recorded job. Needs no model |
-| `npm test` | Tests the factory and the demo |
+| `python3 -m factory build renewal-desk --again` | Builds a saved request in the terminal, and replaces the recorded one |
+| `python3 -m factory run renewal-desk "Which renewals in January worry you?"` | Gives a finished team a new job |
+| `python3 -m factory verify` | Repeats every part test and rescores every recorded job. Needs no model |
+| `python3 -m unittest` | Tests the factory |
+| `npm --prefix demo test` | Tests the website |
 
 To use a finished team in Claude Code:
 
@@ -149,10 +151,11 @@ Most software factories I found turn tickets into code changes. This one builds 
 
 | Folder | Contents |
 |---|---|
-| [factory](factory) | The factory: makers, tests, repair loop, live server |
+| [factory](factory) | The factory, in Python: makers, tests, repair loop, live server |
+| [tests](tests) | Tests for the factory, including attempts to break out of its sandbox |
 | [systems](systems) | The finished systems with every event, test and run |
 | [earlier](earlier) | The first launch build, which I replaced |
-| [app-line](app-line) | The first version of this factory, which builds a single web app. It made the Tool Budget app in the demo |
-| [demo](demo) | The website |
+| [app_line](app_line) | The first version of this factory, which builds a single web app. It made the Tool Budget app in the demo |
+| [demo](demo) | The website, in TypeScript |
 
 [MIT license](LICENSE)

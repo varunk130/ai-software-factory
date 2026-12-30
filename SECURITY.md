@@ -10,7 +10,7 @@ This project runs code and agents that an AI model wrote. These are the protecti
 
 - New connectors and guardrails run in the macOS sandbox. They can't use the network, write files, read outside the plugin's folder and the system libraries, or start programs. They get no keys or settings.
 - The hidden tests stay outside that folder, so the code can't read the answers.
-- New code isn't run on Linux or Windows. There, `npm run verify` reruns only the parts saved in this repository, with Node's own limits.
+- New code isn't run on Linux or Windows. There, `python3 -m factory verify` reruns only the parts saved in this repository, with Node's own limits.
 
 **While a team works**
 
