@@ -1,0 +1,5 @@
+# Written by the factory's agents and kept as recorded, so GitHub leaves it out of the language count.
+systems/**/plugin/** linguist-generated
+earlier/**/plugin/** linguist-generated
+app_line/runs/** linguist-generated
+app_line/experiments/**/*.js linguist-generated
